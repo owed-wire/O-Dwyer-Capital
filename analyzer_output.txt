@@ -3,8 +3,8 @@ Starting O'Dwyer Capital Article Analyzer...
 ============================================================
 
 1. Fetching articles from NewsAPI...
-Fetching articles from 2026-11-16T00:00:00Z to 2026-11-23T23:57:11.510560Z
-Fetched 275 articles
+Fetching articles from 2026-11-16T00:00:00Z to 2026-12-01T02:16:21.747550Z
+Fetched 280 articles
 
 2. Categorizing articles...
 Traceback (most recent call last):
