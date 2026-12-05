@@ -121,7 +121,13 @@ class ArticleAnalyzer:
                 if response.status_code == 200:
                     articles = response.json().get('articles', [])
                     for article in articles:
-                        url = article.get('url', '')
+                        # NewsAPI sends null for missing fields (often description), but
+                        # the rest of the pipeline treats them as text
+                        for field in ('title', 'description', 'content', 'url'):
+                            article[field] = article.get(field) or ''
+                        if not isinstance(article.get('source'), dict):
+                            article['source'] = {}
+                        url = article['url']
                         if url and url not in seen_urls and not self.is_blocked_source(url):
                             all_articles.append(article)
                             seen_urls.add(url)
