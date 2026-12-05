@@ -32,6 +32,9 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run article analyzer
+        # bash here runs with pipefail, so a crash in the analyzer fails the run
+        # instead of being hidden by the pipe into tee
+        shell: bash
         env:
           NEWSAPI_KEY: ${{ secrets.NEWSAPI_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
