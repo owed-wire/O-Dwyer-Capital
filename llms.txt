@@ -13,12 +13,13 @@ Every Monday we publish an investment brief for each of three series: Energy Tra
 
 ## Latest briefs
 
-- [India's Critical Mineral Supply Chain Localization Accelerates Amid Geopolitical Realignment](https://www.odwyercapital.com/materials-2026-11-16): November 16, 2026. India's critical minerals strategy is gaining momentum through state-backed incentives and bilateral partnerships, with HEG Advanced Materials receiving Rs 610 crore under the Enhanced Capital Investment Scheme while simultaneous lithium negotiations with Russia's Rosatom signal efforts to secure supply chains essential for AI infrastructure and energy transition technologies.
-- [Leadership Instability and Regulatory Headwinds Threaten AI Infrastructure Momentum](https://www.odwyercapital.com/emerging-tech-2026-11-16): November 16, 2026. Global AI infrastructure expansion continues despite regulatory headwinds, with Google committing $17 billion to a Wyoming data center project as net employment projections suggest AI could generate nearly 2 million jobs by 2030, though reputational risks and internal workforce pushback are creating execution uncertainties for major technology vendors.
-- [Data Center Energy Demands Collide with Grid Realities as AI Boom Tests Infrastructure Economics](https://www.odwyercapital.com/energy-transition-2026-11-16): November 16, 2026. AI-driven data center proliferation is intensifying energy demand volatility, with significant capital allocation implications for both traditional power infrastructure and renewable energy solutions. While global fossil fuel emissions are projected to decline in 2026, the concurrent surge in computational capacity requirements presents competing pressures on grid stability and rural electrification economics, creating divergent investment outcomes across energy subsectors through 2027-2028.
+- [Critical Minerals Supply Chain Fracturing: Geopolitical Competition and Processing Chokepoints Reshape AI Infrastructure Economics](https://www.odwyercapital.com/materials-2026-12-08): December 8, 2026. Critical minerals competition is intensifying as geopolitical actors vie for supply chain dominance, with Kenya selecting a U.S. consortium for rare earths development and the U.S. securing bilateral agreements at the Quad summit, while emerging supply vulnerabilities in cobalt, fluorspar, and other non-lithium minerals pose potential constraints to both AI semiconductor production and EV scaling through 2025+.
+- [AI Infrastructure Competition Intensifies Amid Regulatory Pressure and Capital Deployment Uncertainty](https://www.odwyercapital.com/emerging-tech-2026-12-08): December 8, 2026. Major AI vendors are committing substantial capital to infrastructure buildout—Amazon alone has pledged $220 billion toward AI initiatives—while the IPO market signals investor appetite for standalone AI applications, exemplified by Anthropic's record valuation. Meanwhile, space technology developments, including Voyager 1's extended operational range, continue to generate data streams that increasingly rely on AI-driven processing and analytics capabilities.
+- [Data Center Power Strategies and Behind-the-Meter Generation Reshape Energy Infrastructure Investment](https://www.odwyercapital.com/energy-transition-2026-12-08): December 8, 2026. AI data center power demands are driving investment in alternative energy infrastructure and battery repurposing technologies, with the U.S. Department of Energy actively funding novel power generation solutions. Critical mineral recovery and second-life EV battery systems are emerging as commercially viable solutions to support the energy intensity required by AI computing operations.
 
 ## Energy Transition archive
 
+- [Data Center Energy Demands Collide with Grid Realities as AI Boom Tests Infrastructure Economics](https://www.odwyercapital.com/energy-transition-2026-11-16): November 16, 2026
 - [Energy Storage and Grid Infrastructure Emerge as Critical Bottlenecks as Electrification Pathway Accelerates](https://www.odwyercapital.com/energy-transition-2026-11-09): November 9, 2026
 - [AI Data Center Energy Demand Collides with Grid Constraints and Geopolitical Oil Volatility](https://www.odwyercapital.com/energy-transition-2026-10-26): October 26, 2026
 - [Grid Resilience and Storage Drive Energy Investment as AI Power Demand Strains Capacity](https://www.odwyercapital.com/energy-transition-2026-10-19): October 19, 2026
@@ -69,6 +70,7 @@ Every Monday we publish an investment brief for each of three series: Energy Tra
 
 ## Emerging Tech archive
 
+- [Leadership Instability and Regulatory Headwinds Threaten AI Infrastructure Momentum](https://www.odwyercapital.com/emerging-tech-2026-11-16): November 16, 2026
 - [AI Infrastructure Crunch: Talent Rationalization, Power Constraints, and Market Volatility Reshape Tech Investment Thesis](https://www.odwyercapital.com/emerging-tech-2026-11-09): November 9, 2026
 - [Data Center Opposition and Supply Chain Nationalism Challenge AI Infrastructure Buildout](https://www.odwyercapital.com/emerging-tech-2026-10-26): October 26, 2026
 - [AI Infrastructure Consolidation Amid Geopolitical Security Concerns and Regulatory Tightening](https://www.odwyercapital.com/emerging-tech-2026-10-19): October 19, 2026
@@ -114,6 +116,7 @@ Every Monday we publish an investment brief for each of three series: Energy Tra
 
 ## Materials archive
 
+- [India's Critical Mineral Supply Chain Localization Accelerates Amid Geopolitical Realignment](https://www.odwyercapital.com/materials-2026-11-16): November 16, 2026
 - [Critical Materials Reshoring Accelerates as Supply Chain Diversification Becomes Competitive Imperative](https://www.odwyercapital.com/materials-2026-10-26): October 26, 2026
 - [Critical Materials Supply Chain Consolidation Accelerates Amid Geopolitical Competition for Rare Earth Access](https://www.odwyercapital.com/materials-2026-10-05): October 5, 2026
 - [Domestic Critical Minerals Supply Chain Transitions from Policy to Operational Reality as Processing Capacity Expands](https://www.odwyercapital.com/materials-2026-09-28): September 28, 2026

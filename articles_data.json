@@ -1,5 +1,113 @@
 [
   {
+    "id": 121,
+    "title": "Materials Investment Brief",
+    "slug": "materials",
+    "date": "December 08, 2026",
+    "url": "materials-2026-12-08.html",
+    "excerpt": "Critical minerals competition is intensifying as geopolitical actors vie for supply chain dominance, with Kenya selecting a U.S. consortium for rare earths development and the U.S. securing bilateral agreements at the Quad summit, while emerging supply vulnerabilities in cobalt, fluorspar, and other non-lithium minerals pose potential constraints to both AI semiconductor production and EV scaling through 2025+.",
+    "tags": [
+      "Innovation"
+    ],
+    "source": "O'Dwyer Analysis",
+    "analysis_type": "analytical",
+    "themes": [
+      "artificial intelligence",
+      "chip manufacturing"
+    ],
+    "investment_relevance": "high",
+    "article_count": 20,
+    "primary_sources": [
+      "Al Jazeera English",
+      "Project Syndicate",
+      "Naturalnews.com"
+    ],
+    "trend_analysis": {
+      "new_themes": [
+        "artificial intelligence",
+        "chip manufacturing"
+      ],
+      "ongoing_themes": [],
+      "accelerating_themes": [],
+      "historical_context": "Based on analysis of 24 historical briefs"
+    },
+    "trend_context": [
+      "New developments: artificial intelligence, chip manufacturing"
+    ],
+    "headline": "Critical Minerals Supply Chain Fracturing: Geopolitical Competition and Processing Chokepoints Reshape AI Infrastructure Economics"
+  },
+  {
+    "id": 120,
+    "title": "Emerging Tech Investment Brief",
+    "slug": "emerging-tech",
+    "date": "December 08, 2026",
+    "url": "emerging-tech-2026-12-08.html",
+    "excerpt": "Major AI vendors are committing substantial capital to infrastructure buildout\u2014Amazon alone has pledged $220 billion toward AI initiatives\u2014while the IPO market signals investor appetite for standalone AI applications, exemplified by Anthropic's record valuation. Meanwhile, space technology developments, including Voyager 1's extended operational range, continue to generate data streams that increasingly rely on AI-driven processing and analytics capabilities.",
+    "tags": [
+      "Technology"
+    ],
+    "source": "O'Dwyer Analysis",
+    "analysis_type": "analytical",
+    "themes": [
+      "space technology",
+      "artificial intelligence"
+    ],
+    "investment_relevance": "high",
+    "article_count": 25,
+    "primary_sources": [
+      "Wired",
+      "Business Insider"
+    ],
+    "trend_analysis": {
+      "new_themes": [
+        "space technology",
+        "artificial intelligence"
+      ],
+      "ongoing_themes": [],
+      "accelerating_themes": [],
+      "historical_context": "Based on analysis of 43 historical briefs"
+    },
+    "trend_context": [
+      "New developments: space technology, artificial intelligence"
+    ],
+    "headline": "AI Infrastructure Competition Intensifies Amid Regulatory Pressure and Capital Deployment Uncertainty"
+  },
+  {
+    "id": 119,
+    "title": "Energy Transition Investment Brief",
+    "slug": "energy-transition",
+    "date": "December 08, 2026",
+    "url": "energy-transition-2026-12-08.html",
+    "excerpt": "AI data center power demands are driving investment in alternative energy infrastructure and battery repurposing technologies, with the U.S. Department of Energy actively funding novel power generation solutions. Critical mineral recovery and second-life EV battery systems are emerging as commercially viable solutions to support the energy intensity required by AI computing operations.",
+    "tags": [
+      "Energy"
+    ],
+    "source": "O'Dwyer Analysis",
+    "analysis_type": "analytical",
+    "themes": [
+      "artificial intelligence"
+    ],
+    "investment_relevance": "high",
+    "article_count": 25,
+    "primary_sources": [
+      "Wired",
+      "Business Insider",
+      "Hackaday"
+    ],
+    "trend_analysis": {
+      "new_themes": [
+        "artificial intelligence"
+      ],
+      "ongoing_themes": [],
+      "accelerating_themes": [],
+      "historical_context": "Based on analysis of 48 historical briefs"
+    },
+    "trend_context": [
+      "New developments: artificial intelligence"
+    ],
+    "headline": "Data Center Power Strategies and Behind-the-Meter Generation Reshape Energy Infrastructure Investment"
+  },
+  {
     "id": 118,
     "title": "Materials Investment Brief",
     "slug": "materials",

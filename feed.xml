@@ -6,6 +6,27 @@
     <description>Weekly investment briefs on energy transition, emerging technology, and strategic materials from O'Dwyer Capital.</description>
     <language>en-us</language>
     <item>
+      <title>Critical Minerals Supply Chain Fracturing: Geopolitical Competition and Processing Chokepoints Reshape AI Infrastructure Economics — December 08, 2026</title>
+      <link>https://www.odwyercapital.com/materials-2026-12-08</link>
+      <guid isPermaLink="false">https://www.odwyercapital.com/materials-2026-12-08.html</guid>
+      <pubDate>Tue, 08 Dec 2026 13:30:00 GMT</pubDate>
+      <description>Critical minerals competition is intensifying as geopolitical actors vie for supply chain dominance, with Kenya selecting a U.S. consortium for rare earths development and the U.S. securing bilateral agreements at the Quad summit, while emerging supply vulnerabilities in cobalt, fluorspar, and other non-lithium minerals pose potential constraints to both AI semiconductor production and EV scaling through 2025+.</description>
+    </item>
+    <item>
+      <title>AI Infrastructure Competition Intensifies Amid Regulatory Pressure and Capital Deployment Uncertainty — December 08, 2026</title>
+      <link>https://www.odwyercapital.com/emerging-tech-2026-12-08</link>
+      <guid isPermaLink="false">https://www.odwyercapital.com/emerging-tech-2026-12-08.html</guid>
+      <pubDate>Tue, 08 Dec 2026 13:30:00 GMT</pubDate>
+      <description>Major AI vendors are committing substantial capital to infrastructure buildout—Amazon alone has pledged $220 billion toward AI initiatives—while the IPO market signals investor appetite for standalone AI applications, exemplified by Anthropic's record valuation. Meanwhile, space technology developments, including Voyager 1's extended operational range, continue to generate data streams that increasingly rely on AI-driven processing and analytics capabilities.</description>
+    </item>
+    <item>
+      <title>Data Center Power Strategies and Behind-the-Meter Generation Reshape Energy Infrastructure Investment — December 08, 2026</title>
+      <link>https://www.odwyercapital.com/energy-transition-2026-12-08</link>
+      <guid isPermaLink="false">https://www.odwyercapital.com/energy-transition-2026-12-08.html</guid>
+      <pubDate>Tue, 08 Dec 2026 13:30:00 GMT</pubDate>
+      <description>AI data center power demands are driving investment in alternative energy infrastructure and battery repurposing technologies, with the U.S. Department of Energy actively funding novel power generation solutions. Critical mineral recovery and second-life EV battery systems are emerging as commercially viable solutions to support the energy intensity required by AI computing operations.</description>
+    </item>
+    <item>
       <title>India's Critical Mineral Supply Chain Localization Accelerates Amid Geopolitical Realignment — November 16, 2026</title>
       <link>https://www.odwyercapital.com/materials-2026-11-16</link>
       <guid isPermaLink="false">https://www.odwyercapital.com/materials-2026-11-16.html</guid>
@@ -123,27 +144,6 @@
       <guid isPermaLink="false">https://www.odwyercapital.com/emerging-tech-2026-09-28.html</guid>
       <pubDate>Mon, 28 Sep 2026 13:30:00 GMT</pubDate>
       <description>Microsoft and Google are intensifying competition in AI-integrated laptops, with Google's Gemini-enhanced devices starting at $899 while Microsoft leverages Snapdragon architecture for improved mobile-computing convergence. Meanwhile, enterprise AI adoption is creating measurable workplace wellness challenges, as employers navigate cognitive load and mental health impacts alongside productivity gains.</description>
-    </item>
-    <item>
-      <title>AI's Energy Demands Meet Solar Innovation as Grid Infrastructure Becomes the Binding Constraint — September 28, 2026</title>
-      <link>https://www.odwyercapital.com/energy-transition-2026-09-28</link>
-      <guid isPermaLink="false">https://www.odwyercapital.com/energy-transition-2026-09-28.html</guid>
-      <pubDate>Mon, 28 Sep 2026 13:30:00 GMT</pubDate>
-      <description>AI-driven optimization is increasingly critical to solar deployment efficiency, as demonstrated by California's pilot programs integrating computational management with distributed generation assets. The U.S. residential solar market is experiencing accelerated adoption through accessible formats like balcony-mounted systems, though regulatory standardization remains fragmented across state jurisdictions.</description>
-    </item>
-    <item>
-      <title>Rare Earth Supply Consolidation and Domestic Mining Renaissance Reshape Critical Materials Strategy — September 21, 2026</title>
-      <link>https://www.odwyercapital.com/materials-2026-09-21</link>
-      <guid isPermaLink="false">https://www.odwyercapital.com/materials-2026-09-21.html</guid>
-      <pubDate>Mon, 21 Sep 2026 13:30:00 GMT</pubDate>
-      <description>The U.S. rare earth supply chain is consolidating around domestic and allied sources, evidenced by recent acquisitions in Greenland and emerging recovery opportunities from coal ash reserves, positioning critical mineral access as a strategic complement to AI infrastructure buildout. Mining equipment manufacturers are simultaneously expanding overseas capacity—XCMG's new Indonesian remanufacturing base signals competition intensifying in the supply chain servicing this sector.</description>
-    </item>
-    <item>
-      <title>AI Infrastructure Consolidation Accelerates Amid Supply Chain Pressures and Regulatory Uncertainty — September 21, 2026</title>
-      <link>https://www.odwyercapital.com/emerging-tech-2026-09-21</link>
-      <guid isPermaLink="false">https://www.odwyercapital.com/emerging-tech-2026-09-21.html</guid>
-      <pubDate>Mon, 21 Sep 2026 13:30:00 GMT</pubDate>
-      <description>AI infrastructure spending continues to accelerate, with NVIDIA leadership confirming robust capital deployment across the sector, while supply chain optimization—including Samsung's DDR5 reallocation and aerospace sector crossover—reflects growing demand pressures. Space technology consolidation discussions, including potential SpaceX-Tesla strategic combinations, signal investor appetite for integrated platforms capturing both orbital and terrestrial AI deployment opportunities.</description>
     </item>
   </channel>
 </rss>
