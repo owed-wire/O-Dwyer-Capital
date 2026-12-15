@@ -3,48 +3,51 @@ Starting O'Dwyer Capital Article Analyzer...
 ============================================================
 
 1. Fetching articles from NewsAPI...
-Fetching articles from 2026-11-16T00:00:00Z to 2026-12-08T02:07:15.619269Z
+Fetching articles from 2026-12-08T00:00:00Z to 2026-12-15T10:06:23.816915Z
 Fetched 283 articles
 
 2. Categorizing articles...
-   energy-transition: 60 articles
-   emerging-tech: 75 articles
+   energy-transition: 56 articles
+   emerging-tech: 73 articles
    materials: 20 articles
 
 3. Creating analytical briefs...
-   Source validation: 25 live of 60 fetched
-   Generated AI excerpt: AI data center power demands are driving investment in alternative energy infrastructure and battery repurposing technologies, with the U.S. Department of Energy actively funding novel power generation solutions. Critical mineral recovery and second-life EV battery systems are emerging as commercially viable solutions to support the energy intensity required by AI computing operations.
-   Generated AI article body (10954 chars)
+   Dropping dead/unreachable source: https://consent.yahoo.com/v2/collectConsent?sessionId=1_cc-session_24cac7f0-bbf0-477e-a698
+   Source validation: 25 live of 56 fetched
+   Generated AI excerpt: AI applications are emerging as critical infrastructure optimizers in energy transition planning, though Wales' recent downward revision of green power targets reflects persistent policy uncertainty around deployment timelines and capital allocation efficiency in renewable capacity additions.
+   Generated AI article body (12065 chars)
    Created brief: Energy Transition Investment Brief (NEW/ACCELERATING themes found)
-   Dropping dead/unreachable source: https://consent.yahoo.com/v2/collectConsent?sessionId=1_cc-session_cdc0cff1-3d3f-46ec-9250
-   Source validation: 25 live of 75 fetched
-   Generated AI excerpt: Major AI vendors are committing substantial capital to infrastructure buildout—Amazon alone has pledged $220 billion toward AI initiatives—while the IPO market signals investor appetite for standalone AI applications, exemplified by Anthropic's record valuation. Meanwhile, space technology developments, including Voyager 1's extended operational range, continue to generate data streams that increasingly rely on AI-driven processing and analytics capabilities.
-   Generated AI article body (11098 chars)
+   Dropping dead/unreachable source: http://www.techdirt.com/2026/12/08/trump-fcc-rubber-stamps-elon-musks-fake-plan-for-1-mill
+   Dropping dead/unreachable source: https://www.indiewire.com/awards/results/2027-pga-awards-documentary-motion-picture-nomine
+   Source validation: 25 live of 73 fetched
+   Generated AI excerpt: Space technology is entering a new observational phase with the Roman Space Telescope's operational debut, while AI integration continues reshaping enterprise software design practices. Memory chip pricing shows signs of stabilization after recent volatility, potentially influencing near-term hardware cost structures across consumer electronics manufacturers.
+   Generated AI article body (11157 chars)
    Created brief: Emerging Tech Investment Brief (NEW/ACCELERATING themes found)
-   Source validation: 20 live of 20 fetched
-   Generated AI excerpt: Critical minerals competition is intensifying as geopolitical actors vie for supply chain dominance, with Kenya selecting a U.S. consortium for rare earths development and the U.S. securing bilateral agreements at the Quad summit, while emerging supply vulnerabilities in cobalt, fluorspar, and other non-lithium minerals pose potential constraints to both AI semiconductor production and EV scaling through 2025+.
-   Generated AI article body (11898 chars)
+   Dropping dead/unreachable source: https://www.cbc.ca/news/canada/british-columbia/prince-george-wicheeda-project-eu-priority
+   Source validation: 19 live of 20 fetched
+   Generated AI excerpt: India is accelerating strategic moves to reduce import dependency in critical minerals, with renewed lithium exploration talks with Rosatom and initiatives to challenge China's rare earth dominance, while advanced manufacturing technologies—including NASA's HiCAM project—signal broader industrial modernization across the sector.
+   Generated AI article body (10615 chars)
    Created brief: Materials Investment Brief (NEW/ACCELERATING themes found)
 
 4. Generating dated HTML files...
-Generated: energy-transition-2026-12-08.html
-Generated: emerging-tech-2026-12-08.html
-Generated: materials-2026-12-08.html
+Generated: energy-transition-2026-12-15.html
+Generated: emerging-tech-2026-12-15.html
+Generated: materials-2026-12-15.html
 
 5. Updating articles_data.json...
 Updated /home/runner/work/O-Dwyer-Capital/O-Dwyer-Capital/articles_data.json with 3 new briefs
 
 6. Regenerating sitemap.xml, feed.xml, llms.txt and the brief listings...
-Generated sitemap.xml with 121 URLs
+Generated sitemap.xml with 124 URLs
 Generated feed.xml with 20 items
-Generated llms.txt with 118 briefs
+Generated llms.txt with 121 briefs
 
 ============================================================
 PUBLICATION COMPLETE
 ============================================================
 Articles fetched: 283
 Briefs created: 3
-HTML files: energy-transition-2026-12-08.html, emerging-tech-2026-12-08.html, materials-2026-12-08.html
+HTML files: energy-transition-2026-12-15.html, emerging-tech-2026-12-15.html, materials-2026-12-15.html
 
 === SUMMARY ===
 {
@@ -52,10 +55,10 @@ HTML files: energy-transition-2026-12-08.html, emerging-tech-2026-12-08.html, ma
   "briefs_created": 3,
   "html_files_created": 3,
   "files": [
-    "energy-transition-2026-12-08.html",
-    "emerging-tech-2026-12-08.html",
-    "materials-2026-12-08.html"
+    "energy-transition-2026-12-15.html",
+    "emerging-tech-2026-12-15.html",
+    "materials-2026-12-15.html"
   ],
-  "publication_date": "2026-12-08T02:09:09.225443",
+  "publication_date": "2026-12-15T10:08:21.470729",
   "status": "success"
 }

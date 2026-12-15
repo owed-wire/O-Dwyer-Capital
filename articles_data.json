@@ -1,5 +1,112 @@
 [
   {
+    "id": 124,
+    "title": "Materials Investment Brief",
+    "slug": "materials",
+    "date": "December 15, 2026",
+    "url": "materials-2026-12-15.html",
+    "excerpt": "India is accelerating strategic moves to reduce import dependency in critical minerals, with renewed lithium exploration talks with Rosatom and initiatives to challenge China's rare earth dominance, while advanced manufacturing technologies\u2014including NASA's HiCAM project\u2014signal broader industrial modernization across the sector.",
+    "tags": [
+      "Innovation"
+    ],
+    "source": "O'Dwyer Analysis",
+    "analysis_type": "analytical",
+    "themes": [
+      "artificial intelligence"
+    ],
+    "investment_relevance": "high",
+    "article_count": 19,
+    "primary_sources": [
+      "Rt-english.com",
+      "Project Syndicate",
+      "NASA"
+    ],
+    "trend_analysis": {
+      "new_themes": [
+        "artificial intelligence"
+      ],
+      "ongoing_themes": [],
+      "accelerating_themes": [],
+      "historical_context": "Based on analysis of 25 historical briefs"
+    },
+    "trend_context": [
+      "New developments: artificial intelligence"
+    ],
+    "headline": "Circular Economy Pressures and India's Mineral Partnerships Reshape Critical Materials Investment Landscape"
+  },
+  {
+    "id": 123,
+    "title": "Emerging Tech Investment Brief",
+    "slug": "emerging-tech",
+    "date": "December 15, 2026",
+    "url": "emerging-tech-2026-12-15.html",
+    "excerpt": "Space technology is entering a new observational phase with the Roman Space Telescope's operational debut, while AI integration continues reshaping enterprise software design practices. Memory chip pricing shows signs of stabilization after recent volatility, potentially influencing near-term hardware cost structures across consumer electronics manufacturers.",
+    "tags": [
+      "Technology"
+    ],
+    "source": "O'Dwyer Analysis",
+    "analysis_type": "analytical",
+    "themes": [
+      "space technology",
+      "artificial intelligence"
+    ],
+    "investment_relevance": "high",
+    "article_count": 25,
+    "primary_sources": [
+      "Hackaday",
+      "9to5Mac",
+      "Webdesignerdepot.com"
+    ],
+    "trend_analysis": {
+      "new_themes": [
+        "space technology",
+        "artificial intelligence"
+      ],
+      "ongoing_themes": [],
+      "accelerating_themes": [],
+      "historical_context": "Based on analysis of 44 historical briefs"
+    },
+    "trend_context": [
+      "New developments: space technology, artificial intelligence"
+    ],
+    "headline": "AI Safety Concerns and Infrastructure Economics Emerge as Near-Term Risk Factors"
+  },
+  {
+    "id": 122,
+    "title": "Energy Transition Investment Brief",
+    "slug": "energy-transition",
+    "date": "December 15, 2026",
+    "url": "energy-transition-2026-12-15.html",
+    "excerpt": "AI applications are emerging as critical infrastructure optimizers in energy transition planning, though Wales' recent downward revision of green power targets reflects persistent policy uncertainty around deployment timelines and capital allocation efficiency in renewable capacity additions.",
+    "tags": [
+      "Energy"
+    ],
+    "source": "O'Dwyer Analysis",
+    "analysis_type": "analytical",
+    "themes": [
+      "artificial intelligence"
+    ],
+    "investment_relevance": "high",
+    "article_count": 25,
+    "primary_sources": [
+      "Yahoo Entertainment",
+      "BBC News",
+      "Business Insider"
+    ],
+    "trend_analysis": {
+      "new_themes": [
+        "artificial intelligence"
+      ],
+      "ongoing_themes": [],
+      "accelerating_themes": [],
+      "historical_context": "Based on analysis of 49 historical briefs"
+    },
+    "trend_context": [
+      "New developments: artificial intelligence"
+    ],
+    "headline": "Battery Storage Momentum and Grid Transition Complexity Reshape Capital Deployment Priorities"
+  },
+  {
     "id": 121,
     "title": "Materials Investment Brief",
     "slug": "materials",
