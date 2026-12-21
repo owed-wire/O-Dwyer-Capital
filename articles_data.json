@@ -1,5 +1,82 @@
 [
   {
+    "id": 126,
+    "title": "Emerging Tech Investment Brief",
+    "slug": "emerging-tech",
+    "date": "December 21, 2026",
+    "url": "emerging-tech-2026-12-21.html",
+    "excerpt": "U.S. chip stocks have rebounded sharply, with domestic semiconductor manufacturing gaining momentum through expanded partnerships\u2014notably Micron and Apple's collaboration on American-made memory production. Concurrently, major technology firms including Amazon are significantly increasing capital deployment toward AI infrastructure and agentic commerce capabilities, reshaping enterprise software spending patterns.",
+    "tags": [
+      "Technology"
+    ],
+    "source": "O'Dwyer Analysis",
+    "analysis_type": "analytical",
+    "themes": [
+      "artificial intelligence",
+      "chip manufacturing"
+    ],
+    "investment_relevance": "high",
+    "article_count": 25,
+    "primary_sources": [
+      "Yahoo Entertainment",
+      "Apple Newsroom",
+      "Stratechery.com"
+    ],
+    "trend_analysis": {
+      "new_themes": [
+        "artificial intelligence",
+        "chip manufacturing"
+      ],
+      "ongoing_themes": [],
+      "accelerating_themes": [],
+      "historical_context": "Based on analysis of 45 historical briefs"
+    },
+    "trend_context": [
+      "New developments: artificial intelligence, chip manufacturing"
+    ],
+    "headline": "Chip Sector Momentum and Strategic Partnerships Drive Market Recovery as Export Controls and Infrastructure Constraints Emerge"
+  },
+  {
+    "id": 125,
+    "title": "Energy Transition Investment Brief",
+    "slug": "energy-transition",
+    "date": "December 21, 2026",
+    "url": "energy-transition-2026-12-21.html",
+    "excerpt": "Battery technology breakthroughs are accelerating EV infrastructure deployment, with emerging solutions promising 4-minute charging cycles and 80% cost reductions\u2014catalysts that could materially compress the total cost of ownership gap versus internal combustion vehicles. Concurrent adoption of AI-optimized grid management and distributed photovoltaic systems is enabling utilities to manage peak demand while reducing reliance on fossil fuel baseload generation, positioning electrification as a structurally advantaged secular trend through 2027.",
+    "tags": [
+      "Energy"
+    ],
+    "source": "O'Dwyer Analysis",
+    "analysis_type": "analytical",
+    "themes": [
+      "electrification",
+      "artificial intelligence",
+      "battery technology"
+    ],
+    "investment_relevance": "high",
+    "article_count": 25,
+    "primary_sources": [
+      "Mpic.de",
+      "ArchDaily",
+      "Nature.com"
+    ],
+    "trend_analysis": {
+      "new_themes": [
+        "artificial intelligence",
+        "battery technology"
+      ],
+      "ongoing_themes": [
+        "electrification"
+      ],
+      "accelerating_themes": [],
+      "historical_context": "Based on analysis of 50 historical briefs"
+    },
+    "trend_context": [
+      "New developments: artificial intelligence, battery technology"
+    ],
+    "headline": "Battery Innovation and Grid Infrastructure Reshape Energy Transition Economics"
+  },
+  {
     "id": 124,
     "title": "Materials Investment Brief",
     "slug": "materials",

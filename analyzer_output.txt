@@ -3,62 +3,56 @@ Starting O'Dwyer Capital Article Analyzer...
 ============================================================
 
 1. Fetching articles from NewsAPI...
-Fetching articles from 2026-12-08T00:00:00Z to 2026-12-15T10:06:23.816915Z
-Fetched 283 articles
+Fetching articles from 2026-12-15T00:00:00Z to 2026-12-21T21:05:55.679936Z
+Fetched 275 articles
 
 2. Categorizing articles...
-   energy-transition: 56 articles
-   emerging-tech: 73 articles
-   materials: 20 articles
+   energy-transition: 64 articles
+   emerging-tech: 74 articles
+   materials: 19 articles
 
 3. Creating analytical briefs...
-   Dropping dead/unreachable source: https://consent.yahoo.com/v2/collectConsent?sessionId=1_cc-session_24cac7f0-bbf0-477e-a698
-   Source validation: 25 live of 56 fetched
-   Generated AI excerpt: AI applications are emerging as critical infrastructure optimizers in energy transition planning, though Wales' recent downward revision of green power targets reflects persistent policy uncertainty around deployment timelines and capital allocation efficiency in renewable capacity additions.
-   Generated AI article body (12065 chars)
+   Source validation: 25 live of 64 fetched
+   Generated AI excerpt: Battery technology breakthroughs are accelerating EV infrastructure deployment, with emerging solutions promising 4-minute charging cycles and 80% cost reductions—catalysts that could materially compress the total cost of ownership gap versus internal combustion vehicles. Concurrent adoption of AI-optimized grid management and distributed photovoltaic systems is enabling utilities to manage peak demand while reducing reliance on fossil fuel baseload generation, positioning electrification as a structurally advantaged secular trend through 2027.
+   Generated AI article body (11931 chars)
    Created brief: Energy Transition Investment Brief (NEW/ACCELERATING themes found)
-   Dropping dead/unreachable source: http://www.techdirt.com/2026/12/08/trump-fcc-rubber-stamps-elon-musks-fake-plan-for-1-mill
-   Dropping dead/unreachable source: https://www.indiewire.com/awards/results/2027-pga-awards-documentary-motion-picture-nomine
-   Source validation: 25 live of 73 fetched
-   Generated AI excerpt: Space technology is entering a new observational phase with the Roman Space Telescope's operational debut, while AI integration continues reshaping enterprise software design practices. Memory chip pricing shows signs of stabilization after recent volatility, potentially influencing near-term hardware cost structures across consumer electronics manufacturers.
-   Generated AI article body (11157 chars)
+   Source validation: 25 live of 74 fetched
+   Generated AI excerpt: U.S. chip stocks have rebounded sharply, with domestic semiconductor manufacturing gaining momentum through expanded partnerships—notably Micron and Apple's collaboration on American-made memory production. Concurrently, major technology firms including Amazon are significantly increasing capital deployment toward AI infrastructure and agentic commerce capabilities, reshaping enterprise software spending patterns.
+   Generated AI article body (11120 chars)
    Created brief: Emerging Tech Investment Brief (NEW/ACCELERATING themes found)
-   Dropping dead/unreachable source: https://www.cbc.ca/news/canada/british-columbia/prince-george-wicheeda-project-eu-priority
-   Source validation: 19 live of 20 fetched
-   Generated AI excerpt: India is accelerating strategic moves to reduce import dependency in critical minerals, with renewed lithium exploration talks with Rosatom and initiatives to challenge China's rare earth dominance, while advanced manufacturing technologies—including NASA's HiCAM project—signal broader industrial modernization across the sector.
-   Generated AI article body (10615 chars)
-   Created brief: Materials Investment Brief (NEW/ACCELERATING themes found)
+   Source validation: 19 live of 19 fetched
+   Generated AI excerpt: Brazil's suspension of licensing for $1 billion in rare earth projects amid radioactive contamination concerns underscores structural supply vulnerabilities in critical materials markets, where China maintains dominant processing capacity despite geopolitical efforts to diversify sourcing through trade mechanisms and domestic development initiatives.
+   Generated AI article body (12256 chars)
+   Skipped materials: No new themes since last brief
 
 4. Generating dated HTML files...
-Generated: energy-transition-2026-12-15.html
-Generated: emerging-tech-2026-12-15.html
-Generated: materials-2026-12-15.html
+Generated: energy-transition-2026-12-21.html
+Generated: emerging-tech-2026-12-21.html
 
 5. Updating articles_data.json...
-Updated /home/runner/work/O-Dwyer-Capital/O-Dwyer-Capital/articles_data.json with 3 new briefs
+Updated /home/runner/work/O-Dwyer-Capital/O-Dwyer-Capital/articles_data.json with 2 new briefs
 
 6. Regenerating sitemap.xml, feed.xml, llms.txt and the brief listings...
-Generated sitemap.xml with 124 URLs
+Generated sitemap.xml with 126 URLs
 Generated feed.xml with 20 items
-Generated llms.txt with 121 briefs
+Generated llms.txt with 123 briefs
 
 ============================================================
 PUBLICATION COMPLETE
 ============================================================
-Articles fetched: 283
-Briefs created: 3
-HTML files: energy-transition-2026-12-15.html, emerging-tech-2026-12-15.html, materials-2026-12-15.html
+Articles fetched: 275
+Briefs created: 2
+HTML files: energy-transition-2026-12-21.html, emerging-tech-2026-12-21.html
 
 === SUMMARY ===
 {
-  "articles_fetched": 283,
-  "briefs_created": 3,
-  "html_files_created": 3,
+  "articles_fetched": 275,
+  "briefs_created": 2,
+  "html_files_created": 2,
   "files": [
-    "energy-transition-2026-12-15.html",
-    "emerging-tech-2026-12-15.html",
-    "materials-2026-12-15.html"
+    "energy-transition-2026-12-21.html",
+    "emerging-tech-2026-12-21.html"
   ],
-  "publication_date": "2026-12-15T10:08:21.470729",
+  "publication_date": "2026-12-21T21:07:37.949489",
   "status": "success"
 }
