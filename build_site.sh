@@ -19,8 +19,6 @@ tar -cf - \
   --exclude=./requirements.txt \
   --exclude=./analyzer_output.txt \
   --exclude=./pyproject.toml \
-  --exclude=./vercel.json \
-  --exclude=./.vercelignore \
   --exclude=./.gitignore \
   --exclude=./.gitattributes \
   --exclude=./build_site.sh \
