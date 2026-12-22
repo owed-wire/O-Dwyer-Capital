@@ -1348,7 +1348,7 @@ Thank you for being a Ghacks reader; Atmospheric CO2 levels, East Asian demograp
 
     // Series buttons
     const counts = BRIEFS.reduce((m, b) => (m[b.slug] = (m[b.slug] || 0) + 1, m), {});
-    $('#series').innerHTML = [['all', 'All', BRIEFS.length], ...Object.entries(SERIES).map(([k, v]) => [k, v, counts[k]])]
+    $('#series').innerHTML = [['all', 'All', BRIEFS.length], ...Object.entries(SERIES).map(([k, v]) => [k, v, counts[k] || 0])]
       .map(([k, v, n]) => `<button data-series-btn="${k}" aria-pressed="${k === 'all'}">${v}<small>${n}</small></button>`).join('');
 
     // Entity + Theme + Month selects & Cross-sector signals
