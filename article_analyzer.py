@@ -124,13 +124,14 @@ class ArticleAnalyzer:
 
         print(f"Fetching articles from {from_str} to {to_str}")
 
-        # Three queries, one per category focus (free tier allows 100 requests/day).
-        # The materials query is dedicated - it was chronically starved (1-4 articles/day)
-        # when piggybacking on the tech query, producing single-source briefs.
+        # Four queries, one per series (free tier allows 100 requests/day).
+        # The materials and space queries are dedicated so neither is starved
+        # or swallowed by the general tech query.
         queries = [
             "(renewable OR energy OR battery OR storage) AND (transition OR investment)",
-            "(AI OR space OR technology OR semiconductor) AND (innovation OR emerging)",
-            "(\"advanced materials\" OR composites OR graphene OR lithium OR \"rare earth\" OR mining OR alloy) AND (market OR manufacturing OR \"supply chain\") AND NOT (bitcoin OR crypto OR \"data mining\" OR \"sales content\" OR marketing)"
+            "(AI OR quantum OR semiconductor OR chips OR computing) AND (innovation OR emerging)",
+            "(\"advanced materials\" OR composites OR graphene OR lithium OR \"rare earth\" OR mining OR alloy) AND (market OR manufacturing OR \"supply chain\") AND NOT (bitcoin OR crypto OR \"data mining\" OR \"sales content\" OR marketing)",
+            "(spacecraft OR \"launch vehicle\" OR rocket OR \"space contract\" OR satellite OR \"low earth orbit\" OR SpaceX OR \"Rocket Lab\" OR NASA OR \"Space Force\") AND (launch OR contract OR mission OR orbit OR propulsion OR payload) AND NOT (\"storage space\" OR \"office space\" OR \"parking space\" OR \"disk space\")"
         ]
 
         all_articles = []
@@ -241,8 +242,8 @@ class ArticleAnalyzer:
                 print(f"   Dropping dead/unreachable source: {a['url'][:90]}")
         return live
 
-    def categorize_article(self, article: Dict) -> str:
-        """Categorize article into Technology, Energy, or Innovation"""
+    def categorize_article(self, article: Dict) -> Optional[str]:
+        """Categorize article into Energy, Technology, Innovation (Materials), or Space"""
         text = (
             article.get('title', '').lower() +
             ' ' +
@@ -257,7 +258,7 @@ class ArticleAnalyzer:
             r'\bwind\b', r'\bgrid\b', r'\btransition\b'
         ]
         tech_patterns = [
-            r'\bai\b', r'space', r'satellite', r'digital', r'technolog', r'quantum',
+            r'\bai\b', r'digital', r'technolog', r'quantum',
             r'\bchips?\b', r'semiconductor'
         ]
         innovation_patterns = [
@@ -266,12 +267,25 @@ class ArticleAnalyzer:
             r'metallurg', r'\bpolymer\b', r'\bceramic\b', r'\blithium\b',
             r'(?<!data )(?<!bitcoin )(?<!crypto )mining', r'manufacturing'
         ]
+        space_patterns = [
+            r'spacecraft', r'launch vehicle', r'(rocket|orbital|space|satellite) launch',
+            r'\brocket(s)?\b', r'\bsatellite(s)?\b', r'constellation', r'propulsion',
+            r'payload', r'low earth orbit', r'\borbit(al)?\b', r'space station',
+            r'space force', r'\bnasa\b', r'spacex', r'rocket lab', r'blue origin',
+            r'starlink', r'space contract', r'commercial space', r'cislunar', r'\blunar\b'
+        ]
 
         energy_score = sum(1 for p in energy_patterns if re.search(p, text))
         tech_score = sum(1 for p in tech_patterns if re.search(p, text))
         innovation_score = sum(1 for p in innovation_patterns if re.search(p, text))
+        space_score = sum(1 for p in space_patterns if re.search(p, text))
 
-        scores = {'Energy': energy_score, 'Technology': tech_score, 'Innovation': innovation_score}
+        scores = {
+            'Energy': energy_score,
+            'Technology': tech_score,
+            'Innovation': innovation_score,
+            'Space': space_score,
+        }
         # No keyword match at all -> not our beat; drop it rather than polluting a category
         return max(scores, key=scores.get) if max(scores.values()) > 0 else None
 
@@ -294,8 +308,13 @@ class ArticleAnalyzer:
             (r'\bgrid\b', 'power grid'),
             (r'electric', 'electrification'),
             (r'fusion', 'fusion energy'),
+            (r'launch vehicle|rocket launch|orbital launch|booster|payload', 'launch vehicles'),
+            (r'spacecraft|capsule|lander|rover|space station', 'spacecraft & missions'),
+            (r'space contract|space force|\bnasa\b|procurement|award', 'space contracts'),
+            (r'satellite|constellation|starlink|direct-to-cell', 'satellite infrastructure'),
+            (r'propulsion|thruster', 'propulsion systems'),
+            (r'lunar|cislunar|artemis|mars', 'lunar & deep space'),
             (r'\bspace\b', 'space technology'),
-            (r'satellite', 'satellite technology'),
             (r'rare earth', 'rare earths'),
             (r'\blithium\b', 'lithium supply'),
             (r'critical mineral', 'critical minerals'),
@@ -493,6 +512,16 @@ Generate ONLY the excerpt text, nothing else. No quotes, no preamble."""
         else:
             week_range_str = _now().strftime("%B %d, %Y")
 
+        space_focus = ""
+        if category == "Space":
+            space_focus = (
+                "\n7. For this Space brief, specifically organize/highlight coverage across: "
+                "(a) Launch (vehicles, cadence, reusability, payload capacity), "
+                "(b) Spacecraft & Orbital Systems (satellites, buses, propulsion, missions), and "
+                "(c) Space Industry Contracts & Economics (NASA, Space Force/DoD, and commercial awards/backlogs) "
+                "whenever supported by this week's sources."
+            )
+
         prompt = f"""You are the research analyst for O'Dwyer Capital, a private family investment office. Write this week's ({week_range_str}) {category} investment brief as an HTML fragment.
 
 THIS WEEK'S NEWS (your ONLY source material - every claim must come from these):
@@ -511,7 +540,7 @@ REQUIREMENTS:
 3. Sections: an opening <h2> headline specific to this week's developments (NOT a generic category name), <h3>Executive Summary</h3>, <h2>Key Developments</h2> (3-5 subsections), <h2>Investment Implications</h2> including risk factors.
 4. Link claims to sources inline by NUMBER: <a href="[N]" target="_blank">anchor text</a> where N is the source number above (e.g. <a href="[3]" target="_blank">the report</a>). NEVER write out a URL - use only the bracketed number as the href.
 5. Include concrete figures (market sizes, growth rates, timelines) ONLY when they appear in the source material. Never invent numbers.
-6. Where prior coverage exists, add one short paragraph noting how this week's developments extend or diverge from it.
+6. Where prior coverage exists, add one short paragraph noting how this week's developments extend or diverge from it.{space_focus}
 
 Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
 
@@ -627,7 +656,7 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
                 '  <channel>\n'
                 "    <title>O'Dwyer Capital — Investment Briefs</title>\n"
                 f'    <link>{page_url("thoughts.html")}</link>\n'
-                "    <description>Weekly investment briefs on energy transition, emerging technology, and strategic materials from O'Dwyer Capital.</description>\n"
+                "    <description>Weekly investment briefs on energy transition, emerging technology, strategic materials, and space from O'Dwyer Capital.</description>\n"
                 '    <language>en-us</language>\n'
                 + "\n".join(items) + "\n"
                 '  </channel>\n'
@@ -660,9 +689,10 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
             "technology and strategic materials shifts of the next twenty years, with patient capital "
             "(5-20 year thesis horizon) and research published every week.",
             "",
-            "Every Monday we publish an investment brief for each of three series: Energy Transition "
-            "(renewables, storage, grid), Emerging Tech (AI infrastructure, semiconductors, satellites, "
-            "quantum) and Materials (rare earths, graphene, critical mineral supply chains). Each brief "
+            "Every Monday we publish an investment brief for each of four series: Energy Transition "
+            "(renewables, storage, grid), Emerging Tech (AI infrastructure, semiconductors, quantum), "
+            "Materials (rare earths, graphene, critical mineral supply chains), and Space "
+            "(launch vehicles, spacecraft, satellite infrastructure, space industry contracts). Each brief "
             "has an executive summary, key developments with cited sources, investment implications and "
             "risk factors. Briefs are personal perspectives for informational purposes only, not "
             "investment advice.",
@@ -735,7 +765,12 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
         current_themes = self.extract_key_themes(titles)
 
         # Map category name to slug for trend analysis
-        category_slug_map = {'Energy': 'energy-transition', 'Technology': 'emerging-tech', 'Innovation': 'materials'}
+        category_slug_map = {
+            'Energy': 'energy-transition',
+            'Technology': 'emerging-tech',
+            'Innovation': 'materials',
+            'Space': 'space',
+        }
         category_slug = category_slug_map.get(category, category.lower().replace(' ', '-'))
 
         # Analyze historical trends BEFORE calling Claude so skipped categories don't burn API tokens
@@ -778,7 +813,12 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
 
         # Display names matching the article page templates, so the listing title
         # and the page header agree (was: "Innovation" listing vs "Materials" page)
-        display_map = {'Energy': 'Energy Transition', 'Technology': 'Emerging Tech', 'Innovation': 'Materials'}
+        display_map = {
+            'Energy': 'Energy Transition',
+            'Technology': 'Emerging Tech',
+            'Innovation': 'Materials',
+            'Space': 'Space',
+        }
 
         brief = {
             "id": self.next_id(),
@@ -876,17 +916,19 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
 
         # Categorize articles
         print("\n2. Categorizing articles...")
-        categorized = {'energy-transition': [], 'emerging-tech': [], 'materials': []}
+        categorized = {'energy-transition': [], 'emerging-tech': [], 'materials': [], 'space': []}
 
         for article in articles:
             category = self.categorize_article(article)
-            # Map Energy to energy-transition, Technology to emerging-tech, Innovation to materials
+            # Map Energy to energy-transition, Technology to emerging-tech, Innovation to materials, Space to space
             if category == 'Energy':
                 categorized['energy-transition'].append(article)
             elif category == 'Technology':
                 categorized['emerging-tech'].append(article)
             elif category == 'Innovation':
                 categorized['materials'].append(article)
+            elif category == 'Space':
+                categorized['space'].append(article)
 
         for cat, arts in categorized.items():
             print(f"   {cat}: {len(arts)} articles")
@@ -894,7 +936,12 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
         # Create briefs
         print("\n3. Creating analytical briefs...")
         briefs = []
-        category_names = {'energy-transition': 'Energy', 'emerging-tech': 'Technology', 'materials': 'Innovation'}
+        category_names = {
+            'energy-transition': 'Energy',
+            'emerging-tech': 'Technology',
+            'materials': 'Innovation',
+            'space': 'Space',
+        }
         for category, articles_list in categorized.items():
             brief = self.create_brief(category_names[category], articles_list)
             if brief:

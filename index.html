@@ -460,6 +460,7 @@
         <a href="thoughts.html#energy-transition">Energy Transition</a>
         <a href="thoughts.html#emerging-tech">Emerging Tech</a>
         <a href="thoughts.html#materials">Materials</a>
+        <a href="thoughts.html#space">Space</a>
       </div>
     </div>
     <div class="foot-bottom">
@@ -482,7 +483,7 @@
 
   // The weekly job writes these cards into the page (for crawlers that don't run JavaScript);
   // refresh them (and the brief count) from the archive in case the page is served stale
-  const SECTOR = { 'energy-transition': 'Energy', 'emerging-tech': 'Technology', 'materials': 'Materials' };
+  const SECTOR = { 'energy-transition': 'Energy', 'emerging-tech': 'Technology', 'materials': 'Materials', 'space': 'Space' };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   fetch('articles_data.json')
     .then(r => r.json())

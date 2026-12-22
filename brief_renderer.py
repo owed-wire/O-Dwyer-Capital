@@ -14,7 +14,7 @@ from datetime import datetime
 from typing import Dict, List, Tuple
 
 SITE_URL = "https://www.odwyercapital.com"
-SERIES = {"energy-transition": "Energy Transition", "emerging-tech": "Emerging Tech", "materials": "Materials"}
+SERIES = {"energy-transition": "Energy Transition", "emerging-tech": "Emerging Tech", "materials": "Materials", "space": "Space"}
 TEMPLATE_PATH = os.path.join(os.path.dirname(__file__), "templates", "brief.html")
 
 
@@ -252,7 +252,7 @@ def update_listing_pages(archive: List[Dict], base_dir: str) -> None:
         return _nice_date(_date(b), "%b %d, %Y")
 
     # Homepage: brief count, latest-brief button and this week's three cards
-    sector = {"energy-transition": "Energy", "emerging-tech": "Technology", "materials": "Materials"}
+    sector = {"energy-transition": "Energy", "emerging-tech": "Technology", "materials": "Materials", "space": "Space"}
     path = os.path.join(base_dir, "index.html")
     with open(path, encoding="utf-8") as f:
         page = f.read()
@@ -286,7 +286,7 @@ def update_listing_pages(archive: List[Dict], base_dir: str) -> None:
 
     stats = f"""
       <div><b>{len(briefs)}</b><span>Briefs published</span></div>
-      <div><b>3</b><span>Research series</span></div>
+      <div><b>{len(SERIES)}</b><span>Research series</span></div>
       <div><b>{first.strftime('%b')} ’{first.strftime('%y')}</b><span>Publishing since</span></div>"""
     featured = f"""
       <div class="featured">

@@ -74,6 +74,7 @@
   [data-series="energy-transition"] { --series: #c9a55c; }
   [data-series="emerging-tech"] { --series: #8fbfa3; }
   [data-series="materials"] { --series: #c98a6a; }
+[data-series="space"] { --series: #89a8d6; }
 
   /* Article hero */
   .article-hero {

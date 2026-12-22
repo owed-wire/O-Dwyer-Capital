@@ -39,6 +39,7 @@
     --s-energy: #c9a55c;
     --s-tech: #8fbfa3;
     --s-materials: #c98a6a;
+    --s-space: #89a8d6;
     --serif: "Fraunces", Georgia, "Times New Roman", serif;
     --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     --wrap: 1200px;
@@ -123,6 +124,7 @@
   [data-series="energy-transition"] { --series: var(--s-energy); }
   [data-series="emerging-tech"] { --series: var(--s-tech); }
   [data-series="materials"] { --series: var(--s-materials); }
+  [data-series="space"] { --series: var(--s-space); }
   .series {
     display: inline-flex; align-items: center; gap: 8px;
     font: 500 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--series, var(--gold));
@@ -1233,6 +1235,7 @@ Thank you for being a Ghacks reader; Atmospheric CO2 levels, East Asian demograp
         <a href="thoughts.html#energy-transition" data-go="energy-transition">Energy Transition</a>
         <a href="thoughts.html#emerging-tech" data-go="emerging-tech">Emerging Tech</a>
         <a href="thoughts.html#materials" data-go="materials">Materials</a>
+        <a href="thoughts.html#space" data-go="space">Space</a>
       </div>
     </div>
     <div class="foot-bottom"><span>© 2026 O'Dwyer Capital · Private family office</span></div>
@@ -1258,6 +1261,7 @@ Thank you for being a Ghacks reader; Atmospheric CO2 levels, East Asian demograp
       'energy-transition': 'Energy Transition',
       'emerging-tech': 'Emerging Tech',
       'materials': 'Materials',
+      'space': 'Space',
     };
     const PAGE = 12;
 
