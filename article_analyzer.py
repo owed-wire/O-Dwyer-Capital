@@ -4,11 +4,13 @@ O'Dwyer Capital Article Analyzer
 Fetches articles from NewsAPI, analyzes them, and publishes weekly briefs
 """
 
+import html
 import json
 import os
 import re
 import sys
 import time
+import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional
@@ -21,6 +23,7 @@ except Exception:
 
 import requests
 from anthropic import Anthropic
+from dateutil import parser as dateutil_parser
 
 from brief_renderer import SERIES, headline_of, page_url, render_brief_page, update_listing_pages
 
@@ -111,18 +114,227 @@ class ArticleAnalyzer:
 
         return from_date, now
 
-    def fetch_articles(self) -> List[Dict]:
-        """Fetch articles from NewsAPI based on time window"""
-        if not self.api_key:
-            print("ERROR: NEWSAPI_KEY environment variable not set")
+    # Free, high-signal trade & institutional RSS/Atom feeds by series
+    RSS_FEEDS = {
+        'energy-transition': [
+            ('Canary Media', 'https://www.canarymedia.com/rss.rss'),
+            ('Utility Dive', 'https://www.utilitydive.com/feeds/news/'),
+            ('PV Magazine', 'https://www.pv-magazine.com/feed/'),
+            ('EIA Today in Energy', 'https://www.eia.gov/rss/todayinenergy.xml'),
+            ('CleanTechnica', 'https://cleantechnica.com/feed/'),
+        ],
+        'emerging-tech': [
+            ('MIT Technology Review', 'https://www.technologyreview.com/feed/'),
+            ('IEEE Spectrum', 'https://spectrum.ieee.org/feeds/feed.rss'),
+            ('Semiconductor Engineering', 'https://semiengineering.com/feed/'),
+            ('Ars Technica', 'https://arstechnica.com/information-technology/feed/'),
+        ],
+        'materials': [
+            ('The Northern Miner', 'https://www.northernminer.com/feed/'),
+            ('Mining Technology', 'https://www.mining-technology.com/feed/'),
+            ('Resource World', 'https://resourceworld.com/feed/'),
+            ('Investing News Network', 'https://investingnews.com/feed/'),
+        ],
+        'space': [
+            ('SpaceNews', 'https://spacenews.com/feed/'),
+            ('NASA', 'https://www.nasa.gov/news-release/feed/'),
+            ('Ars Technica Space', 'https://arstechnica.com/space/feed/'),
+            ('NASASpaceFlight', 'https://www.nasaspaceflight.com/feed/'),
+            ('SpacePolicyOnline', 'https://spacepolicyonline.com/feed/'),
+            ('Payload Space', 'https://payloadspace.com/feed/'),
+        ],
+    }
+
+    @staticmethod
+    def _clean_html_text(raw: str, max_len: int = 600) -> str:
+        text = html.unescape(re.sub(r'<[^>]+>', ' ', raw or ''))
+        text = re.sub(r'\s+', ' ', text).strip()
+        return text[:max_len]
+
+    @staticmethod
+    def _parse_entry_date(raw: str) -> Optional[datetime]:
+        if not raw:
+            return None
+        try:
+            tzinfos = {
+                'EST': -18000, 'EDT': -14400,
+                'CST': -21600, 'CDT': -18000,
+                'MST': -25200, 'MDT': -21600,
+                'PST': -28800, 'PDT': -25200,
+            }
+            dt = dateutil_parser.parse(raw, tzinfos=tzinfos)
+            if dt.tzinfo is not None:
+                dt = dt.astimezone(timezone.utc).replace(tzinfo=None)
+            return dt
+        except Exception:
+            return None
+
+    def fetch_rss_articles(self, from_date: datetime, to_date: datetime) -> List[Dict]:
+        """Fetch recent articles from free curated trade RSS/Atom feeds."""
+        headers = {'User-Agent': 'Mozilla/5.0 (compatible; ODwyerBot/1.0)'}
+
+        def _fetch_one(item):
+            slug, source_name, feed_url = item
+            items_out = []
+            try:
+                resp = requests.get(feed_url, timeout=10, headers=headers)
+                if resp.status_code != 200:
+                    print(f"   RSS {source_name}: HTTP {resp.status_code}")
+                    return items_out
+                root = ET.fromstring(resp.content)
+                entries = root.findall('.//item')
+                if not entries:
+                    ns = {'atom': 'http://www.w3.org/2005/Atom'}
+                    entries = root.findall('.//atom:entry', ns)
+                    for e in entries:
+                        title = (e.findtext('atom:title', '', ns) or '').strip()
+                        link_el = e.find('atom:link', ns)
+                        url = (link_el.attrib.get('href', '') if link_el is not None else '').strip()
+                        pub = e.findtext('atom:published', '', ns) or e.findtext('atom:updated', '', ns)
+                        desc = e.findtext('atom:summary', '', ns) or e.findtext('atom:content', '', ns)
+                        dt = self._parse_entry_date(pub)
+                        if dt and (dt < from_date or dt > to_date):
+                            continue
+                        if title and url:
+                            items_out.append({
+                                'title': title,
+                                'description': self._clean_html_text(desc),
+                                'content': '',
+                                'url': url,
+                                'source': {'name': source_name},
+                                'publishedAt': dt.isoformat() + 'Z' if dt else '',
+                                'category_hint': slug,
+                            })
+                    return items_out
+
+                for e in entries:
+                    title = (e.findtext('title') or '').strip()
+                    url = (e.findtext('link') or '').strip()
+                    pub = e.findtext('pubDate') or e.findtext('{http://purl.org/dc/elements/1.1/}date') or ''
+                    desc = (
+                        e.findtext('{http://purl.org/rss/1.0/modules/content/}encoded')
+                        or e.findtext('description')
+                        or ''
+                    )
+                    dt = self._parse_entry_date(pub)
+                    if dt and (dt < from_date or dt > to_date):
+                        continue
+                    if title and url:
+                        items_out.append({
+                            'title': title,
+                            'description': self._clean_html_text(desc),
+                            'content': '',
+                            'url': url,
+                            'source': {'name': source_name},
+                            'publishedAt': dt.isoformat() + 'Z' if dt else '',
+                            'category_hint': slug,
+                        })
+            except Exception as exc:
+                print(f"   RSS {source_name} error: {exc}")
+            return items_out
+
+        jobs = [
+            (slug, source_name, feed_url)
+            for slug, feeds in self.RSS_FEEDS.items()
+            for source_name, feed_url in feeds
+        ]
+        results = []
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for batch in pool.map(_fetch_one, jobs):
+                results.extend(batch)
+        print(f"Fetched {len(results)} articles from free RSS feeds")
+        return results
+
+    def fetch_usaspending_contracts(self, from_date: datetime, to_date: datetime) -> List[Dict]:
+        """Fetch recent NASA prime contract awards (>= $1M) from USASpending.gov (free, no key)."""
+        try:
+            resp = requests.post(
+                'https://api.usaspending.gov/api/v2/search/spending_by_award/',
+                json={
+                    'fields': [
+                        'Award ID', 'Recipient Name', 'Award Amount',
+                        'Awarding Agency', 'Description', 'Start Date',
+                        'generated_internal_id',
+                    ],
+                    'filters': {
+                        'time_period': [{
+                            'start_date': from_date.strftime('%Y-%m-%d'),
+                            'end_date': to_date.strftime('%Y-%m-%d'),
+                        }],
+                        'award_type_codes': ['A', 'B', 'C', 'D'],
+                        'award_amounts': [{'lower_bound': 1_000_000}],
+                        'agencies': [{
+                            'type': 'awarding',
+                            'tier': 'toptier',
+                            'name': 'National Aeronautics and Space Administration',
+                        }],
+                    },
+                    'sort': 'Award Amount',
+                    'order': 'desc',
+                    'limit': 10,
+                    'page': 1,
+                },
+                timeout=12,
+            )
+            if resp.status_code != 200:
+                print(f"   USASpending API error: HTTP {resp.status_code}")
+                return []
+            contracts = []
+            for row in resp.json().get('results', []):
+                internal_id = row.get('generated_internal_id')
+                recipient = (row.get('Recipient Name') or 'Unknown contractor').title()
+                amount = row.get('Award Amount') or 0
+                desc = (row.get('Description') or '').strip()
+                award_id = row.get('Award ID') or ''
+                if not internal_id:
+                    continue
+                contracts.append({
+                    'title': f"NASA awards ${amount:,.0f} contract to {recipient} ({award_id})",
+                    'description': f"NASA prime contract {award_id} to {recipient} for ${amount:,.0f}: {desc}"[:600],
+                    'content': '',
+                    'url': f"https://www.usaspending.gov/award/{internal_id}",
+                    'source': {'name': 'USASpending.gov (NASA)'},
+                    'publishedAt': row.get('Start Date', ''),
+                    'category_hint': 'space',
+                })
+            print(f"Fetched {len(contracts)} NASA contracts from USASpending.gov")
+            return contracts
+        except Exception as exc:
+            print(f"   USASpending fetch error: {exc}")
             return []
 
+    def fetch_articles(self) -> List[Dict]:
+        """Fetch articles from free trade RSS feeds, USASpending.gov, and NewsAPI"""
         from_date, to_date = self.get_time_window()
         self.window_from, self.window_to = from_date, to_date
         from_str = from_date.isoformat() + "Z"
         to_str = to_date.isoformat() + "Z"
 
         print(f"Fetching articles from {from_str} to {to_str}")
+
+        all_articles = []
+        seen_urls = set()
+
+        def _add_unique(items: List[Dict]):
+            for article in items:
+                for field in ('title', 'description', 'content', 'url'):
+                    article[field] = article.get(field) or ''
+                if not isinstance(article.get('source'), dict):
+                    article['source'] = {}
+                url = article['url']
+                if url and url not in seen_urls and not self.is_blocked_source(url):
+                    all_articles.append(article)
+                    seen_urls.add(url)
+
+        # 1. Free trade RSS feeds + USASpending NASA contracts first (higher signal)
+        _add_unique(self.fetch_rss_articles(from_date, to_date))
+        _add_unique(self.fetch_usaspending_contracts(from_date, to_date))
+
+        # 2. Supplement with NewsAPI if configured
+        if not self.api_key:
+            print("WARNING: NEWSAPI_KEY not set; using free RSS & USASpending sources only")
+            print(f"Fetched {len(all_articles)} total articles")
+            return all_articles
 
         # Four queries, one per series (free tier allows 100 requests/day).
         # The materials and space queries are dedicated so neither is starved
@@ -134,10 +346,7 @@ class ArticleAnalyzer:
             "(spacecraft OR \"launch vehicle\" OR rocket OR \"space contract\" OR satellite OR \"low earth orbit\" OR SpaceX OR \"Rocket Lab\" OR NASA OR \"Space Force\") AND (launch OR contract OR mission OR orbit OR propulsion OR payload) AND NOT (\"storage space\" OR \"office space\" OR \"parking space\" OR \"disk space\")"
         ]
 
-        all_articles = []
-        seen_urls = set()
         failed_queries = 0
-
         for query in queries:
             try:
                 def _get():
@@ -163,18 +372,7 @@ class ArticleAnalyzer:
                 response = _with_retries(_get, attempts=3, base_delay=2.0, label="NewsAPI")
 
                 if response.status_code == 200:
-                    articles = response.json().get('articles', [])
-                    for article in articles:
-                        # NewsAPI sends null for missing fields (often description), but
-                        # the rest of the pipeline treats them as text
-                        for field in ('title', 'description', 'content', 'url'):
-                            article[field] = article.get(field) or ''
-                        if not isinstance(article.get('source'), dict):
-                            article['source'] = {}
-                        url = article['url']
-                        if url and url not in seen_urls and not self.is_blocked_source(url):
-                            all_articles.append(article)
-                            seen_urls.add(url)
+                    _add_unique(response.json().get('articles', []))
                 else:
                     failed_queries += 1
                     print(f"NewsAPI error: {response.status_code} - {response.text[:200]}")
@@ -182,14 +380,18 @@ class ArticleAnalyzer:
                 failed_queries += 1
                 print(f"Error fetching articles for '{query}': {e}")
 
-        if failed_queries == len(queries):
-            raise RuntimeError("All NewsAPI queries failed")
+        if failed_queries == len(queries) and not all_articles:
+            raise RuntimeError("All NewsAPI queries failed and no fallback RSS articles were fetched")
 
-        print(f"Fetched {len(all_articles)} articles")
+        print(f"Fetched {len(all_articles)} total articles")
         return all_articles
 
-    # Ephemeral aggregators whose links rot within days - never cite these
-    BLOCKED_DOMAINS = {'biztoc.com', 'news.google.com', 'slickdeals.net'}
+    # Ephemeral aggregators & low-signal consumer/junk domains - never cite these
+    BLOCKED_DOMAINS = {
+        'biztoc.com', 'news.google.com', 'slickdeals.net',
+        'naturalnews.com', 'yahoo.com', 'finance.yahoo.com', 'entertainment.yahoo.com',
+        'cnet.com', 'gizmodo.com', 'techradar.com',
+    }
 
     # Don't publish a brief built on fewer live sources than this - a one-source
     # "brief" is just a reprint of that source, not analysis. Raised from 3 for
@@ -496,7 +698,7 @@ Generate ONLY the excerpt text, nothing else. No quotes, no preamble."""
         source_lines = []
         for i, a in enumerate(cited, 1):
             title = a.get('title', '')
-            desc = (a.get('description') or '')[:300]
+            desc = (a.get('description') or '')[:600]
             src = a.get('source', {}).get('name', 'Unknown')
             source_lines.append(f"[{i}] TITLE: {title}\n    SOURCE: {src}\n    SUMMARY: {desc}")
         source_material = "\n".join(source_lines)
@@ -919,6 +1121,10 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
         categorized = {'energy-transition': [], 'emerging-tech': [], 'materials': [], 'space': []}
 
         for article in articles:
+            hint = article.get('category_hint')
+            if hint in categorized:
+                categorized[hint].append(article)
+                continue
             category = self.categorize_article(article)
             # Map Energy to energy-transition, Technology to emerging-tech, Innovation to materials, Space to space
             if category == 'Energy':
