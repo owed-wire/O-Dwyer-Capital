@@ -9,26 +9,32 @@ on:
     - cron: '17 12 * * 1'  # 12:17 UTC = ~8:17 AM EDT / 7:17 AM EST, Monday
   workflow_dispatch:  # Allow manual triggers
 
-# Grant write permissions to the workflow
+# Prevent overlapping manual and delayed scheduled runs from conflicting on main
+concurrency:
+  group: weekly-publish
+  cancel-in-progress: false
+
+# Grant write permissions for committing briefs and opening failure alerts
 permissions:
   contents: write
+  issues: write
 
 jobs:
   publish:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
 
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
           pip install -r requirements.txt
 
       - name: Run article analyzer
@@ -45,15 +51,33 @@ jobs:
           echo "API Key length: ${#NEWSAPI_KEY}"
           echo "================================"
           python article_analyzer.py 2>&1 | tee analyzer_output.txt
-          echo ""
-          echo "================================"
-          echo "Analyzer output saved to analyzer_output.txt"
-          cat analyzer_output.txt
-          echo "================================"
-          echo "Checking for new files..."
-          ls -la *-*.html 2>/dev/null || echo "No new HTML files generated"
-          echo "Checking articles_data.json..."
-          ls -la articles_data.json 2>/dev/null || echo "articles_data.json not modified"
+
+      - name: Validate generated site files
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import xml.etree.ElementTree as ET
+
+          with open("articles_data.json", encoding="utf-8") as f:
+              data = json.load(f)
+          assert isinstance(data, list) and len(data) > 0, "articles_data.json is empty"
+
+          for xml_file in ("sitemap.xml", "feed.xml"):
+              ET.parse(xml_file)
+          print(f"Validated articles_data.json ({len(data)} briefs), sitemap.xml, and feed.xml")
+          PY
+          bash build_site.sh
+          rm -rf dist
+
+      - name: Upload analyzer log artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analyzer-output-${{ github.run_number }}
+          path: analyzer_output.txt
+          if-no-files-found: ignore
+          retention-days: 30
 
       - name: Commit and push changes
         env:
@@ -61,11 +85,20 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add -A
-          git commit -m "Weekly article publication - $(date +'%Y-%m-%d %H:%M:%S')" || echo "No changes to commit"
-          git push https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git main
+          git add articles_data.json sitemap.xml feed.xml llms.txt index.html thoughts.html *-*.html
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "Weekly article publication - $(date +'%Y-%m-%d %H:%M:%S')"
+          git pull --rebase origin main
+          git push origin main
 
-      - name: Deployment notification
-        if: always()
+      - name: Open issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "Article publication completed at $(date)"
+          gh issue create \
+            --title "Weekly Article Publisher failed (${{ github.run_number }})" \
+            --body "The Weekly Article Publisher workflow failed on run ${{ github.run_id }}. Inspect the workflow logs and \`analyzer-output-${{ github.run_number }}\` artifact: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

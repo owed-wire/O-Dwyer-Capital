@@ -6,14 +6,49 @@ Fetches articles from NewsAPI, analyzes them, and publishes weekly briefs
 
 import json
 import os
-import requests
-from datetime import datetime, timedelta
-from typing import List, Dict
-from urllib.parse import urlparse
 import re
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from typing import Dict, List, Optional
+from urllib.parse import urlparse
+try:
+    from zoneinfo import ZoneInfo
+    SITE_TZ = ZoneInfo("America/New_York")
+except Exception:
+    SITE_TZ = timezone.utc
+
+import requests
 from anthropic import Anthropic
 
 from brief_renderer import SERIES, headline_of, page_url, render_brief_page, update_listing_pages
+
+
+def _now() -> datetime:
+    """Current site-local time (America/New_York, or UTC if tzdata unavailable)."""
+    return datetime.now(SITE_TZ)
+
+
+def _utc_now_naive() -> datetime:
+    """Current UTC time as a naive datetime for NewsAPI ISO formatting."""
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
+def _with_retries(fn, attempts: int = 3, base_delay: float = 2.0, label: str = "request"):
+    """Run fn() with exponential backoff on transient failures."""
+    last_exc = None
+    for attempt in range(1, attempts + 1):
+        try:
+            return fn()
+        except Exception as exc:
+            last_exc = exc
+            if attempt == attempts:
+                break
+            delay = base_delay * (2 ** (attempt - 1))
+            print(f"   {label} failed (attempt {attempt}/{attempts}): {exc}; retrying in {delay:.0f}s...")
+            time.sleep(delay)
+    raise last_exc
 
 class ArticleAnalyzer:
     def __init__(self, api_key: str = None, thoughts_file: str = "articles_data.json"):
@@ -33,9 +68,10 @@ class ArticleAnalyzer:
         """Load existing articles from JSON"""
         if os.path.exists(self.thoughts_file):
             try:
-                with open(self.thoughts_file, 'r') as f:
+                with open(self.thoughts_file, 'r', encoding='utf-8') as f:
                     return json.load(f)
-            except:
+            except Exception as e:
+                print(f"WARNING: Failed to load {self.thoughts_file}: {e}")
                 return []
         return []
 
@@ -51,7 +87,7 @@ class ArticleAnalyzer:
         NewsAPI's free tier only returns roughly the last month of articles -
         this just prevents a long gap from producing an empty/rejected request.
         """
-        now = datetime.utcnow()
+        now = _utc_now_naive()
 
         from_date = None
         if self.existing_articles:
@@ -99,24 +135,31 @@ class ArticleAnalyzer:
 
         all_articles = []
         seen_urls = set()
+        failed_queries = 0
 
         for query in queries:
             try:
-                response = requests.get(
-                    self.base_url,
-                    params={
-                        'q': query,
-                        'from': from_str,
-                        'to': to_str,
-                        'sortBy': 'relevancy',
-                        'language': 'en',
-                        # A week's worth of news needs more than NewsAPI's default
-                        # 20-result page to avoid capping candidate volume.
-                        'pageSize': 100,
-                        'apiKey': self.api_key
-                    },
-                    timeout=15
-                )
+                def _get():
+                    resp = requests.get(
+                        self.base_url,
+                        params={
+                            'q': query,
+                            'from': from_str,
+                            'to': to_str,
+                            'sortBy': 'relevancy',
+                            'language': 'en',
+                            # A week's worth of news needs more than NewsAPI's default
+                            # 20-result page to avoid capping candidate volume.
+                            'pageSize': 100,
+                            'apiKey': self.api_key
+                        },
+                        timeout=15
+                    )
+                    if resp.status_code == 429 or resp.status_code >= 500:
+                        raise requests.HTTPError(f"NewsAPI HTTP {resp.status_code}", response=resp)
+                    return resp
+
+                response = _with_retries(_get, attempts=3, base_delay=2.0, label="NewsAPI")
 
                 if response.status_code == 200:
                     articles = response.json().get('articles', [])
@@ -132,9 +175,14 @@ class ArticleAnalyzer:
                             all_articles.append(article)
                             seen_urls.add(url)
                 else:
-                    print(f"NewsAPI error: {response.status_code}")
+                    failed_queries += 1
+                    print(f"NewsAPI error: {response.status_code} - {response.text[:200]}")
             except Exception as e:
+                failed_queries += 1
                 print(f"Error fetching articles for '{query}': {e}")
+
+        if failed_queries == len(queries):
+            raise RuntimeError("All NewsAPI queries failed")
 
         print(f"Fetched {len(all_articles)} articles")
         return all_articles
@@ -155,33 +203,42 @@ class ArticleAnalyzer:
         except Exception:
             return True
 
-    def verify_url(self, url: str, timeout: int = 6) -> bool:
+    def verify_url(self, url: str, timeout: int = 6, session: Optional[requests.Session] = None) -> bool:
         """Check that a source URL actually resolves before we cite it"""
         headers = {'User-Agent': 'Mozilla/5.0 (compatible; ODwyerBot/1.0)'}
+        client = session or requests
         try:
-            r = requests.head(url, timeout=timeout, allow_redirects=True, headers=headers)
-            if r.status_code in (405, 501):  # HEAD not allowed - retry with GET
-                r = requests.get(url, timeout=timeout, stream=True, headers=headers)
+            with client.head(url, timeout=timeout, allow_redirects=True, headers=headers) as r:
+                status = r.status_code
+            if status in (405, 501):  # HEAD not allowed - retry with GET
+                with client.get(url, timeout=timeout, stream=True, headers=headers) as r:
+                    status = r.status_code
             # 403 usually means bot-blocking, not a dead page - treat as alive
-            return r.status_code < 400 or r.status_code == 403
+            return status < 400 or status == 403
         except Exception:
             return False
 
     def filter_live_articles(self, articles: List[Dict], limit: int = 25) -> List[Dict]:
-        """Keep only articles whose links are verified live (checks up to `limit`)"""
+        """Keep only articles whose links are verified live (checks up to `limit` * 2 concurrently)"""
+        candidates = [
+            a for a in articles
+            if a.get('url') and not self.is_blocked_source(a['url'])
+        ][:limit * 2]
+        if not candidates:
+            return []
+
         live = []
-        checked = 0
-        for a in articles:
-            if len(live) >= limit or checked >= limit * 2:
-                break
-            url = a.get('url', '')
-            if not url or self.is_blocked_source(url):
-                continue
-            checked += 1
-            if self.verify_url(url):
+        with requests.Session() as session:
+            with ThreadPoolExecutor(max_workers=8) as pool:
+                results = list(pool.map(lambda a: self.verify_url(a['url'], session=session), candidates))
+
+        for a, ok in zip(candidates, results):
+            if ok:
                 live.append(a)
+                if len(live) >= limit:
+                    break
             else:
-                print(f"   Dropping dead/unreachable source: {url[:90]}")
+                print(f"   Dropping dead/unreachable source: {a['url'][:90]}")
         return live
 
     def categorize_article(self, article: Dict) -> str:
@@ -219,33 +276,41 @@ class ArticleAnalyzer:
         return max(scores, key=scores.get) if max(scores.values()) > 0 else None
 
     def extract_key_themes(self, titles: List[str]) -> List[str]:
-        """Extract key themes from article titles"""
+        """Extract key themes from article titles using word-boundary patterns"""
         themes = []
         all_text = ' '.join(titles).lower()
 
-        # Theme keywords by category
-        theme_keywords = {
-            'ai': 'artificial intelligence',
-            'quantum': 'quantum computing',
-            'battery': 'battery technology',
-            'renewable': 'renewable energy',
-            'solar': 'solar energy',
-            'wind': 'wind energy',
-            'storage': 'energy storage',
-            'semiconductor': 'semiconductor',
-            'chip': 'chip manufacturing',
-            'grid': 'power grid',
-            'electric': 'electrification',
-            'fusion': 'fusion energy',
-            'space': 'space technology',
-            'satellite': 'satellite technology'
-        }
+        # Theme patterns across all three series (Energy Transition, Emerging Tech, Materials)
+        theme_patterns = [
+            (r'\bai\b|artificial intelligence', 'artificial intelligence'),
+            (r'quantum', 'quantum computing'),
+            (r'\bbatter(y|ies)\b', 'battery technology'),
+            (r'renewable', 'renewable energy'),
+            (r'\bsolar\b', 'solar energy'),
+            (r'\bwind\b', 'wind energy'),
+            (r'\bstorage\b', 'energy storage'),
+            (r'semiconductor', 'semiconductor'),
+            (r'\bchips?\b', 'chip manufacturing'),
+            (r'\bgrid\b', 'power grid'),
+            (r'electric', 'electrification'),
+            (r'fusion', 'fusion energy'),
+            (r'\bspace\b', 'space technology'),
+            (r'satellite', 'satellite technology'),
+            (r'rare earth', 'rare earths'),
+            (r'\blithium\b', 'lithium supply'),
+            (r'critical mineral', 'critical minerals'),
+            (r'graphene', 'graphene'),
+            (r'composite', 'advanced composites'),
+            (r'\balloy\b', 'specialty alloys'),
+            (r'(?<!data )(?<!bitcoin )(?<!crypto )mining', 'mineral mining'),
+            (r'supply chain', 'supply chains'),
+        ]
 
-        for keyword, theme in theme_keywords.items():
-            if keyword in all_text:
+        for pattern, theme in theme_patterns:
+            if re.search(pattern, all_text) and theme not in themes:
                 themes.append(theme)
 
-        return list(set(themes))[:3]  # Return up to 3 unique themes
+        return themes[:3]  # Return up to 3 unique themes
 
     def generate_ai_excerpt(self, category: str, themes: List[str], articles: List[Dict]) -> str:
         """Generate a factual, concise excerpt using Claude AI based on brief content"""
@@ -272,12 +337,17 @@ Articles:
 
 Generate ONLY the excerpt text, nothing else. No quotes, no preamble."""
 
-            message = self.claude_client.messages.create(
-                model="claude-haiku-4-5-20251001",
-                max_tokens=150,
-                messages=[
-                    {"role": "user", "content": prompt}
-                ]
+            message = _with_retries(
+                lambda: self.claude_client.messages.create(
+                    model="claude-haiku-4-5-20251001",
+                    max_tokens=150,
+                    messages=[
+                        {"role": "user", "content": prompt}
+                    ]
+                ),
+                attempts=3,
+                base_delay=3.0,
+                label="Claude excerpt",
             )
 
             excerpt = message.content[0].text.strip()
@@ -421,7 +491,7 @@ Generate ONLY the excerpt text, nothing else. No quotes, no preamble."""
         if self.window_from and self.window_to:
             week_range_str = f"{self.window_from.strftime('%B %d')}-{self.window_to.strftime('%B %d, %Y')}"
         else:
-            week_range_str = datetime.now().strftime("%B %d, %Y")
+            week_range_str = _now().strftime("%B %d, %Y")
 
         prompt = f"""You are the research analyst for O'Dwyer Capital, a private family investment office. Write this week's ({week_range_str}) {category} investment brief as an HTML fragment.
 
@@ -446,10 +516,15 @@ REQUIREMENTS:
 Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
 
         try:
-            message = self.claude_client.messages.create(
-                model=os.getenv('ARTICLE_MODEL', 'claude-haiku-4-5-20251001'),
-                max_tokens=4000,
-                messages=[{"role": "user", "content": prompt}]
+            message = _with_retries(
+                lambda: self.claude_client.messages.create(
+                    model=os.getenv('ARTICLE_MODEL', 'claude-haiku-4-5-20251001'),
+                    max_tokens=4000,
+                    messages=[{"role": "user", "content": prompt}]
+                ),
+                attempts=3,
+                base_delay=4.0,
+                label="Claude body",
             )
             body = message.content[0].text.strip()
             # Strip accidental code fences
@@ -471,12 +546,12 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
             print(f"   Generated AI article body ({len(body)} chars)")
             return body
         except Exception as e:
-            print(f"   Error generating AI article body: {e}")
-            return self.generate_fallback_body(category, articles)
+            print(f"   ERROR generating AI article body after retries: {e}")
+            return ""
 
     def generate_fallback_body(self, category: str, articles: List[Dict]) -> str:
         """Non-AI fallback: build a body from this week's actual articles so content is still unique per week"""
-        today_str = datetime.now().strftime("%B %d, %Y")
+        today_str = _now().strftime("%B %d, %Y")
         parts = [f"<h2>{category} Investment Brief &mdash; Week of {today_str}</h2>",
                  "<h3>This Week's Developments</h3>"]
         for a in articles[:8]:
@@ -494,7 +569,7 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
 
     def generate_sitemap(self) -> str:
         """Regenerate sitemap.xml including every published article"""
-        today = datetime.now().strftime("%Y-%m-%d")
+        today = _now().strftime("%Y-%m-%d")
         entries = [(page_url("index.html"), today),
                    (page_url("thoughts.html"), today),
                    (page_url("contact.html"), today)]
@@ -618,8 +693,8 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
         historical_themes = {}
         category_briefs = [b for b in self.existing_articles if category_slug.lower() in b.get('slug', '').lower()]
 
-        # Extract themes from historical briefs
-        for brief in category_briefs[-10:]:  # Last 10 briefs
+        # Extract themes from the 10 most recent historical briefs (existing_articles is newest-first)
+        for brief in category_briefs[:10]:
             excerpt = brief.get('excerpt', '').lower()
             for theme in current_themes:
                 if theme.lower() in excerpt:
@@ -652,8 +727,8 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
                   f"(minimum {self.MIN_LIVE_SOURCES} required for a credible brief)")
             return None
 
-        # Summarize key themes
-        titles = [a.get('title', '') for a in articles[:5]]
+        # Summarize key themes across up to 15 live titles (not just 5)
+        titles = [a.get('title', '') for a in articles[:15]]
         sources = [a.get('source', {}).get('name', '') for a in articles[:3]]
 
         # Extract current themes
@@ -663,8 +738,11 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
         category_slug_map = {'Energy': 'energy-transition', 'Technology': 'emerging-tech', 'Innovation': 'materials'}
         category_slug = category_slug_map.get(category, category.lower().replace(' ', '-'))
 
-        # Analyze historical trends
+        # Analyze historical trends BEFORE calling Claude so skipped categories don't burn API tokens
         trend_analysis = self.analyze_historical_trends(category_slug, current_themes)
+        if not (trend_analysis['new_themes'] or trend_analysis['accelerating_themes']):
+            print(f"   Skipped {category_slug}: No new or accelerating themes since recent briefs")
+            return None
 
         # Generate AI excerpt based on brief content and themes
         excerpt = self.generate_ai_excerpt(category, current_themes, articles)
@@ -684,6 +762,9 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
         # Generate the FULL article body from today's news
         body_html = self.generate_article_body(category, current_themes, articles,
                                                trend_analysis, related_briefs)
+        if not body_html:
+            print(f"   Skipped {category_slug}: AI article body generation failed")
+            return None
 
         # Build trend context for the brief
         trend_context = []
@@ -692,7 +773,8 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
         if trend_analysis['accelerating_themes']:
             trend_context.append(f"Accelerating trends: {', '.join(trend_analysis['accelerating_themes'])}")
 
-        today_iso = datetime.now().strftime("%Y-%m-%d")
+        now = _now()
+        today_iso = now.strftime("%Y-%m-%d")
 
         # Display names matching the article page templates, so the listing title
         # and the page header agree (was: "Innovation" listing vs "Materials" page)
@@ -701,8 +783,8 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
         brief = {
             "id": self.next_id(),
             "title": f"{display_map.get(category, category)} Investment Brief",
-            "slug": category.lower().replace(' ', '-'),
-            "date": datetime.now().strftime("%B %d, %Y"),
+            "slug": category_slug,
+            "date": now.strftime("%B %d, %Y"),
             "url": f"{category_slug}-{today_iso}.html",
             "excerpt": excerpt,
             "body_html": body_html,
@@ -720,17 +802,21 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
 
         return brief
 
-    def update_articles_json(self, briefs: List[Dict]) -> str:
-        """Update articles_data.json with new briefs (body_html lives in the HTML file, not the JSON)"""
+    def update_articles_json(self, briefs: List[Dict]) -> Optional[str]:
+        """Update articles_data.json with new briefs (deduplicated by url; body_html lives in the HTML file)"""
         for brief in briefs:
             if brief:
                 entry = {k: v for k, v in brief.items() if k not in ('body_html', 'related_briefs')}
+                # Replace any existing entry with the same url (safe for same-day re-runs)
+                self.existing_articles = [
+                    a for a in self.existing_articles if a.get('url') != entry.get('url')
+                ]
                 self.existing_articles.insert(0, entry)
 
-        output_path = os.path.join(os.path.dirname(__file__), self.thoughts_file)
+        output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), self.thoughts_file)
 
         try:
-            with open(output_path, 'w') as f:
+            with open(output_path, 'w', encoding='utf-8') as f:
                 json.dump(self.existing_articles, f, indent=2)
             print(f"Updated {output_path} with {len(briefs)} new briefs")
             return output_path
@@ -745,13 +831,12 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
             return []
 
         generated_files = []
-        today = datetime.now().strftime("%Y-%m-%d")
-        base_path = os.path.dirname(__file__)
+        base_path = os.path.dirname(os.path.abspath(__file__))
 
         for brief in briefs:
             slug = brief.get('slug', '')
             body_html = brief.get('body_html', '')
-            dst_file = f"{slug}-{today}.html"
+            dst_file = brief.get('url') or f"{slug}-{_now().strftime('%Y-%m-%d')}.html"
             if not body_html:
                 print(f"WARNING: no body generated for {slug}; "
                       f"skipping {dst_file} to avoid publishing a duplicate")
@@ -779,11 +864,15 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
 
         # Fetch articles from NewsAPI
         print("\n1. Fetching articles from NewsAPI...")
-        articles = self.fetch_articles()
+        try:
+            articles = self.fetch_articles()
+        except Exception as e:
+            print(f"ERROR: NewsAPI fetch failed: {e}")
+            return {'status': 'error', 'error': str(e), 'publication_date': _now().isoformat()}
 
         if not articles:
             print("No articles fetched. Skipping brief generation.")
-            return {'status': 'no_articles', 'publication_date': datetime.now().isoformat()}
+            return {'status': 'no_articles', 'publication_date': _now().isoformat()}
 
         # Categorize articles
         print("\n2. Categorizing articles...")
@@ -809,16 +898,8 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
         for category, articles_list in categorized.items():
             brief = self.create_brief(category_names[category], articles_list)
             if brief:
-                # Only publish if there are NEW or ACCELERATING themes
-                has_new_content = (brief['trend_analysis']['new_themes'] or
-                                  brief['trend_analysis']['accelerating_themes'])
-                if has_new_content:
-                    # Override slug with template-matching slug
-                    brief['slug'] = category
-                    briefs.append(brief)
-                    print(f"   Created brief: {brief['title']} (NEW/ACCELERATING themes found)")
-                else:
-                    print(f"   Skipped {category}: No new themes since last brief")
+                briefs.append(brief)
+                print(f"   Created brief: {brief['title']} (NEW/ACCELERATING themes found)")
 
         # Generate dated HTML files FIRST, so the JSON only lists articles that actually exist
         print("\n4. Generating dated HTML files...")
@@ -841,7 +922,7 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
             'briefs_created': len(published_briefs),
             'html_files_created': len(html_files),
             'files': html_files,
-            'publication_date': datetime.now().isoformat(),
+            'publication_date': _now().isoformat(),
             'status': 'success'
         }
 
@@ -860,6 +941,8 @@ def main():
     summary = analyzer.run()
     print("\n=== SUMMARY ===")
     print(json.dumps(summary, indent=2))
+    if summary.get('status') == 'error':
+        sys.exit(1)
 
 
 if __name__ == '__main__':

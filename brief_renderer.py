@@ -241,6 +241,8 @@ def update_listing_pages(archive: List[Dict], base_dir: str) -> None:
     It mirrors what the pages' scripts draw on first load.
     """
     briefs = sorted(archive, key=_date, reverse=True)
+    if not briefs:
+        return
     esc = html.escape
 
     def label(b):
