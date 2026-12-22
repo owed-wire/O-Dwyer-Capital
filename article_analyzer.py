@@ -26,6 +26,7 @@ from anthropic import Anthropic
 from dateutil import parser as dateutil_parser
 
 from brief_renderer import SERIES, headline_of, page_url, render_brief_page, update_listing_pages
+from entity_tracker import enrich_archive, extract_entities, html_to_text
 
 
 def _now() -> datetime:
@@ -1035,6 +1036,10 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
             "source": "O'Dwyer Analysis",
             "analysis_type": "analytical",
             "themes": current_themes if current_themes else ["Growth"],
+            "entities": extract_entities(
+                f"{display_map.get(category, category)} {excerpt} {html_to_text(body_html)}",
+                limit=8,
+            ),
             "investment_relevance": "high",
             "article_count": len(articles),
             "primary_sources": list(set(sources))[:3],
@@ -1162,6 +1167,7 @@ Output ONLY the HTML fragment. No markdown, no code fences, no preamble."""
         # Update JSON only for successfully generated articles
         print("\n5. Updating articles_data.json...")
         json_path = self.update_articles_json(published_briefs)
+        enrich_archive(os.path.dirname(os.path.abspath(__file__)))
 
         # Keep search engines, AI crawlers and feed readers up to date
         print("\n6. Regenerating sitemap.xml, feed.xml, llms.txt and the brief listings...")

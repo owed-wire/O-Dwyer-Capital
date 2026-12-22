@@ -164,6 +164,34 @@
 
   .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--faint); }
 
+  /* Cross-sector signals */
+  .signals-wrap { padding-top: 28px; }
+  .signals-box {
+    border: 1px solid var(--line); border-radius: 16px; background: var(--bg-2);
+    padding: 18px 22px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .signals-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .signals-title {
+    font: 500 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold);
+  }
+  .signals-sub { font-size: 13px; color: var(--faint); }
+  .signals-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .signal-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line-strong); border-radius: 999px;
+    padding: 6px 12px; background: rgba(255, 255, 255, 0.02);
+    font-size: 13px; color: var(--text); cursor: pointer;
+    transition: border-color .2s, background .2s, color .2s;
+  }
+  .signal-pill:hover { border-color: var(--gold); }
+  .signal-pill[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #17140d; }
+  .signal-pill small { opacity: .65; font-size: 11px; }
+  .signal-dots { display: inline-flex; gap: 3px; align-items: center; }
+  .signal-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--series, var(--gold)); }
+  .signal-pill[aria-pressed="true"] .signal-dot { border: 1px solid rgba(23, 20, 13, 0.4); }
+
   /* Toolbar */
   .toolbar-wrap { position: sticky; top: 72px; z-index: 10; background: rgba(12, 17, 15, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); margin-top: clamp(40px, 6vw, 64px); }
   .toolbar { display: flex; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
@@ -330,13 +358,16 @@
         </div>
       </div><!-- /static:featured --></div>
 
+  <section class="wrap signals-wrap" id="signals-wrap" hidden></section>
+
   <div class="toolbar-wrap" id="toolbar">
     <div class="wrap toolbar">
       <div class="segmented" role="group" aria-label="Filter by series" id="series"></div>
       <label class="search">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
-        <input type="search" id="q" placeholder="Search briefs, e.g. rare earths, offshore wind" aria-label="Search briefs">
+        <input type="search" id="q" placeholder="Search full text, companies, themes (e.g. NVIDIA, NASA, lithium)" aria-label="Search briefs">
       </label>
+      <select class="select" id="entity" aria-label="Filter by entity"></select>
       <select class="select" id="theme" aria-label="Filter by theme"></select>
       <select class="select" id="month" aria-label="Filter by month"></select>
     </div>
@@ -1248,15 +1279,18 @@ Thank you for being a Ghacks reader; Atmospheric CO2 levels, East Asian demograp
 
   // The listing below is written into the page at publish time (for crawlers that don't run
   // JavaScript); this redraws it from the archive so search, filters and paging work
-  fetch('articles_data.json')
-    .then(r => r.json())
-    .then(data => init(data.map(b => ({
+  Promise.all([
+    fetch('articles_data.json').then(r => r.json()),
+    fetch('search_index.json').then(r => r.ok ? r.json() : {}).catch(() => ({})),
+  ])
+    .then(([data, fulltext]) => init(data.map(b => ({
       slug: b.slug, title: b.title, headline: b.headline, date: b.date, url: b.url,
-      excerpt: b.excerpt || '', themes: b.themes || [], sources: b.article_count,
-    }))))
+      excerpt: b.excerpt || '', themes: b.themes || [], entities: b.entities || [],
+      sources: b.article_count,
+    })), fulltext))
     .catch(() => {});
 
-  function init(BRIEFS) {
+  function init(BRIEFS, FULLTEXT = {}) {
     const SERIES = {
       'energy-transition': 'Energy Transition',
       'emerging-tech': 'Emerging Tech',
@@ -1275,7 +1309,7 @@ Thank you for being a Ghacks reader; Atmospheric CO2 levels, East Asian demograp
     BRIEFS.forEach(b => { b.d = new Date(b.date); });
     BRIEFS.sort((a, b) => b.d - a.d);
 
-    const state = { series: 'all', q: '', theme: '', month: '', shown: PAGE };
+    const state = { series: 'all', q: '', entity: '', theme: '', month: '', shown: PAGE };
 
     function highlight(text) {
       const safe = esc(text);
@@ -1288,7 +1322,7 @@ Thank you for being a Ghacks reader; Atmospheric CO2 levels, East Asian demograp
     const first = BRIEFS[BRIEFS.length - 1].d;
     $('#hero-stats').innerHTML = `
       <div><b>${BRIEFS.length}</b><span>Briefs published</span></div>
-      <div><b>3</b><span>Research series</span></div>
+      <div><b>${Object.keys(SERIES).length}</b><span>Research series</span></div>
       <div><b>${first.toLocaleDateString('en-US', { month: 'short' })} ’${String(first.getFullYear()).slice(2)}</b><span>Publishing since</span></div>`;
 
     // Featured: latest brief plus the other briefs from the same day
@@ -1317,7 +1351,43 @@ Thank you for being a Ghacks reader; Atmospheric CO2 levels, East Asian demograp
     $('#series').innerHTML = [['all', 'All', BRIEFS.length], ...Object.entries(SERIES).map(([k, v]) => [k, v, counts[k]])]
       .map(([k, v, n]) => `<button data-series-btn="${k}" aria-pressed="${k === 'all'}">${v}<small>${n}</small></button>`).join('');
 
-    // Theme + month selects
+    // Entity + Theme + Month selects & Cross-sector signals
+    const entityCounts = {};
+    const entitySectors = {};
+    BRIEFS.forEach(b => b.entities.forEach(ent => {
+      entityCounts[ent] = (entityCounts[ent] || 0) + 1;
+      (entitySectors[ent] = entitySectors[ent] || new Set()).add(b.slug);
+    }));
+    $('#entity').innerHTML = `<option value="">All entities</option>` + Object.entries(entityCounts)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([ent, n]) => `<option value="${esc(ent)}">${esc(ent)} (${n})</option>`).join('');
+
+    const signals = Object.entries(entitySectors)
+      .filter(([, s]) => s.size >= 2)
+      .map(([ent, s]) => ({ ent, sectors: [...s].sort(), count: entityCounts[ent] }))
+      .sort((a, b) => b.sectors.length - a.sectors.length || b.count - a.count || a.ent.localeCompare(b.ent))
+      .slice(0, 10);
+
+    if (signals.length) {
+      const sw = $('#signals-wrap');
+      sw.hidden = false;
+      sw.innerHTML = `
+        <div class="signals-box">
+          <div class="signals-head">
+            <span class="signals-title">Cross-Sector Signals</span>
+            <span class="signals-sub">Companies &amp; themes converging across multiple research series — click to filter</span>
+          </div>
+          <div class="signals-list" id="signals-list">
+            ${signals.map(s => `
+              <button class="signal-pill" data-signal="${esc(s.ent)}" aria-pressed="false" title="${s.sectors.map(k => SERIES[k]).join(' · ')}">
+                <span class="signal-dots">${s.sectors.map(k => `<i class="signal-dot" data-series="${k}"></i>`).join('')}</span>
+                <span>${esc(s.ent)}</span>
+                <small>${s.count}</small>
+              </button>`).join('')}
+          </div>
+        </div>`;
+    }
+
     const themeCounts = {};
     BRIEFS.forEach(b => b.themes.forEach(t => themeCounts[t.toLowerCase()] = (themeCounts[t.toLowerCase()] || 0) + 1));
     $('#theme').innerHTML = `<option value="">All themes</option>` + Object.entries(themeCounts)
@@ -1326,14 +1396,15 @@ Thank you for being a Ghacks reader; Atmospheric CO2 levels, East Asian demograp
     $('#month').innerHTML = `<option value="">All dates</option>` + months
       .map(m => { const [y, mo] = m.split('-'); return `<option value="${m}">${new Date(y, mo - 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</option>`; }).join('');
 
-    const filtering = () => state.series !== 'all' || state.q || state.theme || state.month;
+    const filtering = () => state.series !== 'all' || state.q || state.entity || state.theme || state.month;
 
     function matches(b) {
       if (state.series !== 'all' && b.slug !== state.series) return false;
+      if (state.entity && !b.entities.includes(state.entity)) return false;
       if (state.theme && !b.themes.some(t => t.toLowerCase() === state.theme)) return false;
       if (state.month && monthKey(b.d) !== state.month) return false;
       if (state.q) {
-        const hay = `${headline(b)} ${b.excerpt} ${b.themes.join(' ')} ${SERIES[b.slug]}`.toLowerCase();
+        const hay = `${headline(b)} ${b.excerpt} ${b.themes.join(' ')} ${b.entities.join(' ')} ${SERIES[b.slug]} ${FULLTEXT[b.url] || ''}`.toLowerCase();
         if (!hay.includes(state.q.toLowerCase())) return false;
       }
       return true;
@@ -1371,6 +1442,8 @@ Thank you for being a Ghacks reader; Atmospheric CO2 levels, East Asian demograp
       }
 
       document.querySelectorAll('[data-series-btn]').forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.seriesBtn === state.series));
+      document.querySelectorAll('[data-signal]').forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.signal === state.entity));
+      $('#entity').value = state.entity;
       $('#theme').value = state.theme;
       $('#month').value = state.month;
       if ($('#q').value !== state.q) $('#q').value = state.q;
@@ -1383,10 +1456,15 @@ Thank you for being a Ghacks reader; Atmospheric CO2 levels, East Asian demograp
     }
 
     $('#series').addEventListener('click', e => { const b = e.target.closest('[data-series-btn]'); if (b) set({ series: b.dataset.seriesBtn }); });
+    $('#signals-wrap').addEventListener('click', e => {
+      const b = e.target.closest('[data-signal]');
+      if (b) set({ entity: state.entity === b.dataset.signal ? '' : b.dataset.signal }, true);
+    });
     $('#q').addEventListener('input', e => set({ q: e.target.value.trim() }));
+    $('#entity').addEventListener('change', e => set({ entity: e.target.value }));
     $('#theme').addEventListener('change', e => set({ theme: e.target.value }));
     $('#month').addEventListener('change', e => set({ month: e.target.value }));
-    const reset = () => set({ series: 'all', q: '', theme: '', month: '' }, true);
+    const reset = () => set({ series: 'all', q: '', entity: '', theme: '', month: '' }, true);
     $('#clear').addEventListener('click', reset);
     $('#more').addEventListener('click', e => {
       if (e.target.id === 'load') { state.shown += PAGE; render(); }

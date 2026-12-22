@@ -85,7 +85,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add articles_data.json sitemap.xml feed.xml llms.txt index.html thoughts.html *-*.html
+          git add articles_data.json search_index.json sitemap.xml feed.xml llms.txt index.html thoughts.html *-*.html
           if git diff --cached --quiet; then
             echo "No changes to commit"
             exit 0

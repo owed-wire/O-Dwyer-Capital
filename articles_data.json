@@ -34,7 +34,16 @@
     "trend_context": [
       "New developments: artificial intelligence, chip manufacturing"
     ],
-    "headline": "Chip Sector Momentum and Strategic Partnerships Drive Market Recovery as Export Controls and Infrastructure Constraints Emerge"
+    "headline": "Chip Sector Momentum and Strategic Partnerships Drive Market Recovery as Export Controls and Infrastructure Constraints Emerge",
+    "entities": [
+      "Semiconductors",
+      "Data Centers",
+      "Apple",
+      "Micron",
+      "Amazon",
+      "OpenAI",
+      "NVIDIA"
+    ]
   },
   {
     "id": 125,
@@ -74,7 +83,10 @@
     "trend_context": [
       "New developments: artificial intelligence, battery technology"
     ],
-    "headline": "Battery Innovation and Grid Infrastructure Reshape Energy Transition Economics"
+    "headline": "Battery Innovation and Grid Infrastructure Reshape Energy Transition Economics",
+    "entities": [
+      "Grid Storage"
+    ]
   },
   {
     "id": 124,
@@ -109,7 +121,13 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Circular Economy Pressures and India's Mineral Partnerships Reshape Critical Materials Investment Landscape"
+    "headline": "Circular Economy Pressures and India's Mineral Partnerships Reshape Critical Materials Investment Landscape",
+    "entities": [
+      "Lithium",
+      "Rare Earths",
+      "NASA",
+      "Uranium"
+    ]
   },
   {
     "id": 123,
@@ -146,7 +164,16 @@
     "trend_context": [
       "New developments: space technology, artificial intelligence"
     ],
-    "headline": "AI Safety Concerns and Infrastructure Economics Emerge as Near-Term Risk Factors"
+    "headline": "AI Safety Concerns and Infrastructure Economics Emerge as Near-Term Risk Factors",
+    "entities": [
+      "Microsoft",
+      "Semiconductors",
+      "Anthropic",
+      "Apple",
+      "Google",
+      "Robotics",
+      "NASA"
+    ]
   },
   {
     "id": 122,
@@ -181,7 +208,13 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Battery Storage Momentum and Grid Transition Complexity Reshape Capital Deployment Priorities"
+    "headline": "Battery Storage Momentum and Grid Transition Complexity Reshape Capital Deployment Priorities",
+    "entities": [
+      "Grid Storage",
+      "Nuclear",
+      "Data Centers",
+      "Google"
+    ]
   },
   {
     "id": 121,
@@ -218,7 +251,16 @@
     "trend_context": [
       "New developments: artificial intelligence, chip manufacturing"
     ],
-    "headline": "Critical Minerals Supply Chain Fracturing: Geopolitical Competition and Processing Chokepoints Reshape AI Infrastructure Economics"
+    "headline": "Critical Minerals Supply Chain Fracturing: Geopolitical Competition and Processing Chokepoints Reshape AI Infrastructure Economics",
+    "entities": [
+      "Lithium",
+      "Rare Earths",
+      "Copper",
+      "Semiconductors",
+      "Amazon",
+      "Tesla",
+      "Geothermal"
+    ]
   },
   {
     "id": 120,
@@ -254,7 +296,15 @@
     "trend_context": [
       "New developments: space technology, artificial intelligence"
     ],
-    "headline": "AI Infrastructure Competition Intensifies Amid Regulatory Pressure and Capital Deployment Uncertainty"
+    "headline": "AI Infrastructure Competition Intensifies Amid Regulatory Pressure and Capital Deployment Uncertainty",
+    "entities": [
+      "Data Centers",
+      "Amazon",
+      "Anthropic",
+      "Apple",
+      "NVIDIA",
+      "Google"
+    ]
   },
   {
     "id": 119,
@@ -289,7 +339,17 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Data Center Power Strategies and Behind-the-Meter Generation Reshape Energy Infrastructure Investment"
+    "headline": "Data Center Power Strategies and Behind-the-Meter Generation Reshape Energy Infrastructure Investment",
+    "entities": [
+      "Data Centers",
+      "Nuclear",
+      "Google",
+      "Constellation Energy",
+      "Grid Storage",
+      "DOE",
+      "Lithium",
+      "Redwood Materials"
+    ]
   },
   {
     "id": 118,
@@ -324,7 +384,13 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "India's Critical Mineral Supply Chain Localization Accelerates Amid Geopolitical Realignment"
+    "headline": "India's Critical Mineral Supply Chain Localization Accelerates Amid Geopolitical Realignment",
+    "entities": [
+      "Lithium",
+      "Rare Earths",
+      "Lithium Americas",
+      "Nuclear"
+    ]
   },
   {
     "id": 117,
@@ -358,7 +424,16 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Leadership Instability and Regulatory Headwinds Threaten AI Infrastructure Momentum"
+    "headline": "Leadership Instability and Regulatory Headwinds Threaten AI Infrastructure Momentum",
+    "entities": [
+      "Data Centers",
+      "NVIDIA",
+      "Google",
+      "Microsoft",
+      "Robotics",
+      "OpenAI",
+      "AMD"
+    ]
   },
   {
     "id": 116,
@@ -393,7 +468,11 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Data Center Energy Demands Collide with Grid Realities as AI Boom Tests Infrastructure Economics"
+    "headline": "Data Center Energy Demands Collide with Grid Realities as AI Boom Tests Infrastructure Economics",
+    "entities": [
+      "Data Centers",
+      "Samsung"
+    ]
   },
   {
     "id": 115,
@@ -428,7 +507,14 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "AI Infrastructure Crunch: Talent Rationalization, Power Constraints, and Market Volatility Reshape Tech Investment Thesis"
+    "headline": "AI Infrastructure Crunch: Talent Rationalization, Power Constraints, and Market Volatility Reshape Tech Investment Thesis",
+    "entities": [
+      "Data Centers",
+      "Microsoft",
+      "Semiconductors",
+      "Anthropic",
+      "OpenAI"
+    ]
   },
   {
     "id": 114,
@@ -463,7 +549,12 @@
     "trend_context": [
       "New developments: solar energy"
     ],
-    "headline": "Energy Storage and Grid Infrastructure Emerge as Critical Bottlenecks as Electrification Pathway Accelerates"
+    "headline": "Energy Storage and Grid Infrastructure Emerge as Critical Bottlenecks as Electrification Pathway Accelerates",
+    "entities": [
+      "Grid Storage",
+      "Data Centers",
+      "Lithium"
+    ]
   },
   {
     "id": 113,
@@ -498,7 +589,16 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Critical Materials Reshoring Accelerates as Supply Chain Diversification Becomes Competitive Imperative"
+    "headline": "Critical Materials Reshoring Accelerates as Supply Chain Diversification Becomes Competitive Imperative",
+    "entities": [
+      "Lithium",
+      "Rare Earths",
+      "Apple",
+      "Copper",
+      "Data Centers",
+      "Google",
+      "Samsung"
+    ]
   },
   {
     "id": 112,
@@ -533,7 +633,15 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Data Center Opposition and Supply Chain Nationalism Challenge AI Infrastructure Buildout"
+    "headline": "Data Center Opposition and Supply Chain Nationalism Challenge AI Infrastructure Buildout",
+    "entities": [
+      "Data Centers",
+      "Google",
+      "Meta",
+      "Semiconductors",
+      "Apple",
+      "Rare Earths"
+    ]
   },
   {
     "id": 111,
@@ -568,7 +676,12 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "AI Data Center Energy Demand Collides with Grid Constraints and Geopolitical Oil Volatility"
+    "headline": "AI Data Center Energy Demand Collides with Grid Constraints and Geopolitical Oil Volatility",
+    "entities": [
+      "Data Centers",
+      "Grid Storage",
+      "Lithium"
+    ]
   },
   {
     "id": 110,
@@ -605,7 +718,15 @@
     "trend_context": [
       "New developments: energy storage, artificial intelligence"
     ],
-    "headline": "AI Infrastructure Consolidation Amid Geopolitical Security Concerns and Regulatory Tightening"
+    "headline": "AI Infrastructure Consolidation Amid Geopolitical Security Concerns and Regulatory Tightening",
+    "entities": [
+      "Microsoft",
+      "Data Centers",
+      "NVIDIA",
+      "OpenAI",
+      "Anthropic",
+      "Google"
+    ]
   },
   {
     "id": 109,
@@ -647,7 +768,14 @@
       "New developments: artificial intelligence, battery technology",
       "Accelerating trends: renewable energy"
     ],
-    "headline": "Grid Resilience and Storage Drive Energy Investment as AI Power Demand Strains Capacity"
+    "headline": "Grid Resilience and Storage Drive Energy Investment as AI Power Demand Strains Capacity",
+    "entities": [
+      "Lithium",
+      "Data Centers",
+      "Grid Storage",
+      "Form Energy",
+      "Solid-State Batteries"
+    ]
   },
   {
     "id": 108,
@@ -685,7 +813,17 @@
     "trend_context": [
       "New developments: artificial intelligence, space technology, quantum computing"
     ],
-    "headline": "AI Infrastructure Races Against Talent Constraints While Quantum and Biotech Funding Surge"
+    "headline": "AI Infrastructure Races Against Talent Constraints While Quantum and Biotech Funding Surge",
+    "entities": [
+      "Amazon",
+      "Quantum Computing",
+      "Semiconductors",
+      "Data Centers",
+      "Google",
+      "Meta",
+      "Qualcomm",
+      "Samsung"
+    ]
   },
   {
     "id": 107,
@@ -720,7 +858,13 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Energy Storage Surge and Data-Center Power Demands Collide with Supply-Chain Reshoring"
+    "headline": "Energy Storage Surge and Data-Center Power Demands Collide with Supply-Chain Reshoring",
+    "entities": [
+      "Lithium",
+      "Google",
+      "Grid Storage",
+      "Tesla"
+    ]
   },
   {
     "id": 106,
@@ -755,7 +899,12 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Critical Materials Supply Chain Consolidation Accelerates Amid Geopolitical Competition for Rare Earth Access"
+    "headline": "Critical Materials Supply Chain Consolidation Accelerates Amid Geopolitical Competition for Rare Earth Access",
+    "entities": [
+      "Rare Earths",
+      "Lithium",
+      "Copper"
+    ]
   },
   {
     "id": 105,
@@ -789,7 +938,11 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Data Center Power Crisis and AI Workforce Fragmentation Reshape Tech Investment Landscape"
+    "headline": "Data Center Power Crisis and AI Workforce Fragmentation Reshape Tech Investment Landscape",
+    "entities": [
+      "Data Centers",
+      "Apple"
+    ]
   },
   {
     "id": 104,
@@ -832,7 +985,10 @@
       "New developments: wind energy, artificial intelligence",
       "Accelerating trends: renewable energy"
     ],
-    "headline": "Geopolitical Disruption and Infrastructure Bottlenecks Drive Energy Investment Reshuffling"
+    "headline": "Geopolitical Disruption and Infrastructure Bottlenecks Drive Energy Investment Reshuffling",
+    "entities": [
+      "Grid Storage"
+    ]
   },
   {
     "id": 103,
@@ -867,7 +1023,12 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Domestic Critical Minerals Supply Chain Transitions from Policy to Operational Reality as Processing Capacity Expands"
+    "headline": "Domestic Critical Minerals Supply Chain Transitions from Policy to Operational Reality as Processing Capacity Expands",
+    "entities": [
+      "Rare Earths",
+      "Lithium",
+      "MP Materials"
+    ]
   },
   {
     "id": 102,
@@ -904,7 +1065,17 @@
     "trend_context": [
       "New developments: artificial intelligence, space technology"
     ],
-    "headline": "AI Hardware Convergence and Geopolitical Fragmentation Reshape Consumer and Enterprise Technology Markets"
+    "headline": "AI Hardware Convergence and Geopolitical Fragmentation Reshape Consumer and Enterprise Technology Markets",
+    "entities": [
+      "Google",
+      "Microsoft",
+      "Qualcomm",
+      "Intel",
+      "Data Centers",
+      "OpenAI",
+      "Palantir",
+      "AMD"
+    ]
   },
   {
     "id": 101,
@@ -941,7 +1112,14 @@
     "trend_context": [
       "New developments: artificial intelligence, solar energy"
     ],
-    "headline": "AI's Energy Demands Meet Solar Innovation as Grid Infrastructure Becomes the Binding Constraint"
+    "headline": "AI's Energy Demands Meet Solar Innovation as Grid Infrastructure Becomes the Binding Constraint",
+    "entities": [
+      "Grid Storage",
+      "Data Centers",
+      "NVIDIA",
+      "Rare Earths",
+      "Tesla"
+    ]
   },
   {
     "id": 100,
@@ -976,7 +1154,13 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Rare Earth Supply Consolidation and Domestic Mining Renaissance Reshape Critical Materials Strategy"
+    "headline": "Rare Earth Supply Consolidation and Domestic Mining Renaissance Reshape Critical Materials Strategy",
+    "entities": [
+      "Rare Earths",
+      "Copper",
+      "Lithium",
+      "Semiconductors"
+    ]
   },
   {
     "id": 99,
@@ -1012,7 +1196,17 @@
     "trend_context": [
       "New developments: space technology, artificial intelligence"
     ],
-    "headline": "AI Infrastructure Consolidation Accelerates Amid Supply Chain Pressures and Regulatory Uncertainty"
+    "headline": "AI Infrastructure Consolidation Accelerates Amid Supply Chain Pressures and Regulatory Uncertainty",
+    "entities": [
+      "Data Centers",
+      "Samsung",
+      "SpaceX",
+      "Tesla",
+      "L3Harris",
+      "NVIDIA",
+      "Semiconductors",
+      "Anthropic"
+    ]
   },
   {
     "id": 98,
@@ -1051,7 +1245,12 @@
     "trend_context": [
       "New developments: wind energy, power grid, battery technology"
     ],
-    "headline": "Grid-Scale Battery Storage and Offshore Wind Acceleration Drive Infrastructure Investment Opportunity"
+    "headline": "Grid-Scale Battery Storage and Offshore Wind Acceleration Drive Infrastructure Investment Opportunity",
+    "entities": [
+      "Grid Storage",
+      "NextEra Energy",
+      "Tesla"
+    ]
   },
   {
     "id": 97,
@@ -1086,7 +1285,13 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Critical Minerals Supply Chain Consolidation Accelerates Amid Defense-Industrial and Battery Recycling Investments"
+    "headline": "Critical Minerals Supply Chain Consolidation Accelerates Amid Defense-Industrial and Battery Recycling Investments",
+    "entities": [
+      "Copper",
+      "Lithium",
+      "Lockheed Martin",
+      "Rare Earths"
+    ]
   },
   {
     "id": 96,
@@ -1120,7 +1325,11 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Infrastructure Strain and Regulatory Divergence Emerge as AI Scaling Bottlenecks"
+    "headline": "Infrastructure Strain and Regulatory Divergence Emerge as AI Scaling Bottlenecks",
+    "entities": [
+      "Data Centers",
+      "Semiconductors"
+    ]
   },
   {
     "id": 95,
@@ -1161,7 +1370,13 @@
       "New developments: battery technology",
       "Accelerating trends: energy storage"
     ],
-    "headline": "Battery Infrastructure and Social License Drive Energy Storage Momentum Amid Transition Uncertainty"
+    "headline": "Battery Infrastructure and Social License Drive Energy Storage Momentum Amid Transition Uncertainty",
+    "entities": [
+      "Fusion",
+      "Grid Storage",
+      "Helion",
+      "Microsoft"
+    ]
   },
   {
     "id": 94,
@@ -1195,7 +1410,15 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "India's Critical Minerals Consolidation and Global Supply Repositioning Amid Structural Scarcity"
+    "headline": "India's Critical Minerals Consolidation and Global Supply Repositioning Amid Structural Scarcity",
+    "entities": [
+      "Rare Earths",
+      "Uranium",
+      "Lithium",
+      "Data Centers",
+      "Nuclear",
+      "Semiconductors"
+    ]
   },
   {
     "id": 93,
@@ -1229,7 +1452,13 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "AI Infrastructure Consolidation and Political Uncertainty Drive Divergent Sector Opportunities"
+    "headline": "AI Infrastructure Consolidation and Political Uncertainty Drive Divergent Sector Opportunities",
+    "entities": [
+      "Data Centers",
+      "Semiconductors",
+      "Samsung",
+      "Lithium"
+    ]
   },
   {
     "id": 92,
@@ -1266,7 +1495,11 @@
     "trend_context": [
       "New developments: battery technology, solar energy"
     ],
-    "headline": "Hybrid Solar-Battery PPAs and Mining-Scale Storage Signal Acceleration in Distributed Energy Infrastructure"
+    "headline": "Hybrid Solar-Battery PPAs and Mining-Scale Storage Signal Acceleration in Distributed Energy Infrastructure",
+    "entities": [
+      "Grid Storage",
+      "Lithium"
+    ]
   },
   {
     "id": 91,
@@ -1301,7 +1534,13 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "U.S. Government Direct Investment in Critical Minerals Signals Geopolitical Recalibration of Supply Chain Strategy"
+    "headline": "U.S. Government Direct Investment in Critical Minerals Signals Geopolitical Recalibration of Supply Chain Strategy",
+    "entities": [
+      "Copper",
+      "Lithium",
+      "Lithium Americas",
+      "Rare Earths"
+    ]
   },
   {
     "id": 90,
@@ -1336,7 +1575,13 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Infrastructure Bottlenecks and Economic Model Skepticism Collide as AI Capital Deployment Accelerates"
+    "headline": "Infrastructure Bottlenecks and Economic Model Skepticism Collide as AI Capital Deployment Accelerates",
+    "entities": [
+      "Nuclear",
+      "Data Centers",
+      "NVIDIA",
+      "OpenAI"
+    ]
   },
   {
     "id": 89,
@@ -1370,7 +1615,14 @@
     "trend_context": [
       "New developments: space technology"
     ],
-    "headline": "Oil Price Surge and Renewable Infrastructure Expansion Signal Diverging Energy Sector Dynamics"
+    "headline": "Oil Price Surge and Renewable Infrastructure Expansion Signal Diverging Energy Sector Dynamics",
+    "entities": [
+      "Data Centers",
+      "BYD",
+      "Fusion",
+      "Google",
+      "Tesla"
+    ]
   },
   {
     "id": 88,
@@ -1405,7 +1657,13 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Supply Chain Realignment: Critical Minerals and EV Manufacturing Face Divergent Policy Currents"
+    "headline": "Supply Chain Realignment: Critical Minerals and EV Manufacturing Face Divergent Policy Currents",
+    "entities": [
+      "Lithium",
+      "CATL",
+      "DOE",
+      "Semiconductors"
+    ]
   },
   {
     "id": 87,
@@ -1442,7 +1700,16 @@
     "trend_context": [
       "New developments: artificial intelligence, space technology"
     ],
-    "headline": "European Nuclear Commitments and North American Backlash Reshape AI Infrastructure Investment Strategy"
+    "headline": "European Nuclear Commitments and North American Backlash Reshape AI Infrastructure Investment Strategy",
+    "entities": [
+      "Data Centers",
+      "Nuclear",
+      "Semiconductors",
+      "Google",
+      "Broadcom",
+      "Robotics",
+      "SpaceX"
+    ]
   },
   {
     "id": 86,
@@ -1485,7 +1752,13 @@
       "New developments: artificial intelligence",
       "Accelerating trends: energy storage, renewable energy"
     ],
-    "headline": "AI's Infrastructure Surge Collides with Energy Storage and Grid Integration Challenges"
+    "headline": "AI's Infrastructure Surge Collides with Energy Storage and Grid Integration Challenges",
+    "entities": [
+      "Google",
+      "Semiconductors",
+      "Data Centers",
+      "Grid Storage"
+    ]
   },
   {
     "id": 85,
@@ -1524,7 +1797,17 @@
     "trend_context": [
       "New developments: artificial intelligence, chip manufacturing, space technology"
     ],
-    "headline": "Political Headwinds and Manufacturing Bottlenecks Reshape AI Infrastructure Economics"
+    "headline": "Political Headwinds and Manufacturing Bottlenecks Reshape AI Infrastructure Economics",
+    "entities": [
+      "Data Centers",
+      "Semiconductors",
+      "ASML",
+      "TSMC",
+      "Micron",
+      "NVIDIA",
+      "AMD",
+      "Intel"
+    ]
   },
   {
     "id": 84,
@@ -1567,7 +1850,13 @@
       "New developments: battery technology, solar energy",
       "Accelerating trends: energy storage"
     ],
-    "headline": "Nuclear Restart Financing and Distributed Home Electrification Reshape U.S.-Europe Energy Investment Landscape"
+    "headline": "Nuclear Restart Financing and Distributed Home Electrification Reshape U.S.-Europe Energy Investment Landscape",
+    "entities": [
+      "Nuclear",
+      "CATL",
+      "DOE",
+      "NextEra Energy"
+    ]
   },
   {
     "id": 83,
@@ -1603,7 +1892,15 @@
     "trend_context": [
       "New developments: artificial intelligence, space technology"
     ],
-    "headline": "AI Infrastructure Fracturing: Software Resilience and Power Scarcity Emerge as Dual Constraints"
+    "headline": "AI Infrastructure Fracturing: Software Resilience and Power Scarcity Emerge as Dual Constraints",
+    "entities": [
+      "SpaceX",
+      "Anthropic",
+      "OpenAI",
+      "Semiconductors",
+      "Palantir",
+      "Robotics"
+    ]
   },
   {
     "id": 82,
@@ -1637,7 +1934,14 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Concentrated Energy Infrastructure Faces Systemic Stress; AI-Driven Renewable Buildout Offers Partial Hedge"
+    "headline": "Concentrated Energy Infrastructure Faces Systemic Stress; AI-Driven Renewable Buildout Offers Partial Hedge",
+    "entities": [
+      "Hydrogen",
+      "Nuclear",
+      "Fusion",
+      "Data Centers",
+      "Grid Storage"
+    ]
   },
   {
     "id": 81,
@@ -1674,7 +1978,13 @@
     "trend_context": [
       "New developments: artificial intelligence, space technology"
     ],
-    "headline": "AI Infrastructure Buildout Accelerates as Hardware Cooling and Data Center Economics Reshape the Sector"
+    "headline": "AI Infrastructure Buildout Accelerates as Hardware Cooling and Data Center Economics Reshape the Sector",
+    "entities": [
+      "Data Centers",
+      "Google",
+      "Semiconductors",
+      "Micron"
+    ]
   },
   {
     "id": 80,
@@ -1717,7 +2027,12 @@
       "New developments: artificial intelligence, wind energy",
       "Accelerating trends: energy storage"
     ],
-    "headline": "Energy Supply Shock Reshapes Infrastructure Investment Thesis as AI Demand Collides with Geopolitical Risk"
+    "headline": "Energy Supply Shock Reshapes Infrastructure Investment Thesis as AI Demand Collides with Geopolitical Risk",
+    "entities": [
+      "Data Centers",
+      "Grid Storage",
+      "Nuclear"
+    ]
   },
   {
     "id": 79,
@@ -1758,7 +2073,13 @@
       "New developments: wind energy",
       "Accelerating trends: energy storage"
     ],
-    "headline": "Geothermal and Storage Investments Surge While Wind and Solar Scale Globally"
+    "headline": "Geothermal and Storage Investments Surge While Wind and Solar Scale Globally",
+    "entities": [
+      "Geothermal",
+      "Google",
+      "Grid Storage",
+      "Nuclear"
+    ]
   },
   {
     "id": 78,
@@ -1793,7 +2114,11 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Innovation Investment Brief \u2014 August 31, 2026"
+    "headline": "Innovation Investment Brief \u2014 August 31, 2026",
+    "entities": [
+      "Rare Earths",
+      "Uranium"
+    ]
   },
   {
     "id": 77,
@@ -1831,7 +2156,14 @@
     "trend_context": [
       "New developments: artificial intelligence, chip manufacturing, space technology"
     ],
-    "headline": "Technology Investment Brief \u2014 August 31, 2026"
+    "headline": "Technology Investment Brief \u2014 August 31, 2026",
+    "entities": [
+      "NVIDIA",
+      "OpenAI",
+      "SpaceX",
+      "Semiconductors",
+      "Firefly Aerospace"
+    ]
   },
   {
     "id": 76,
@@ -1870,7 +2202,11 @@
     "trend_context": [
       "New developments: wind energy, solar energy"
     ],
-    "headline": "Energy Investment Brief \u2014 August 31, 2026"
+    "headline": "Energy Investment Brief \u2014 August 31, 2026",
+    "entities": [
+      "BHP",
+      "NextEra Energy"
+    ]
   },
   {
     "id": 75,
@@ -1905,7 +2241,11 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Innovation Investment Brief \u2014 August 28, 2026"
+    "headline": "Innovation Investment Brief \u2014 August 28, 2026",
+    "entities": [
+      "Copper",
+      "Lithium"
+    ]
   },
   {
     "id": 74,
@@ -1942,7 +2282,12 @@
     "trend_context": [
       "New developments: chip manufacturing, artificial intelligence"
     ],
-    "headline": "Technology Investment Brief \u2014 August 28, 2026"
+    "headline": "Technology Investment Brief \u2014 August 28, 2026",
+    "entities": [
+      "Semiconductors",
+      "OpenAI",
+      "NVIDIA"
+    ]
   },
   {
     "id": 73,
@@ -1977,7 +2322,11 @@
     "trend_context": [
       "New developments: wind energy"
     ],
-    "headline": "Energy Investment Brief \u2014 August 28, 2026"
+    "headline": "Energy Investment Brief \u2014 August 28, 2026",
+    "entities": [
+      "Amazon",
+      "Nuclear"
+    ]
   },
   {
     "id": 72,
@@ -2012,7 +2361,10 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Technology Investment Brief \u2014 August 27, 2026"
+    "headline": "Technology Investment Brief \u2014 August 27, 2026",
+    "entities": [
+      "Apple"
+    ]
   },
   {
     "id": 71,
@@ -2052,7 +2404,10 @@
     "trend_context": [
       "New developments: artificial intelligence, wind energy"
     ],
-    "headline": "Energy Investment Brief \u2014 August 27, 2026"
+    "headline": "Energy Investment Brief \u2014 August 27, 2026",
+    "entities": [
+      "Microsoft"
+    ]
   },
   {
     "id": 70,
@@ -2088,7 +2443,8 @@
     "trend_context": [
       "Accelerating trends: electrification"
     ],
-    "headline": "Innovation Investment Brief \u2014 August 26, 2026"
+    "headline": "Innovation Investment Brief \u2014 August 26, 2026",
+    "entities": []
   },
   {
     "id": 69,
@@ -2123,7 +2479,13 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Technology Investment Brief \u2014 August 26, 2026"
+    "headline": "Technology Investment Brief \u2014 August 26, 2026",
+    "entities": [
+      "Apple",
+      "Amazon",
+      "NVIDIA",
+      "Data Centers"
+    ]
   },
   {
     "id": 68,
@@ -2166,7 +2528,10 @@
       "New developments: solar energy, artificial intelligence",
       "Accelerating trends: energy storage"
     ],
-    "headline": "Energy Investment Brief \u2014 August 26, 2026"
+    "headline": "Energy Investment Brief \u2014 August 26, 2026",
+    "entities": [
+      "DOE"
+    ]
   },
   {
     "id": 67,
@@ -2204,7 +2569,13 @@
     "trend_context": [
       "New developments: chip manufacturing, wind energy, artificial intelligence"
     ],
-    "headline": "Technology Investment Brief \u2014 August 25, 2026"
+    "headline": "Technology Investment Brief \u2014 August 25, 2026",
+    "entities": [
+      "Semiconductors",
+      "NASA",
+      "Blue Origin",
+      "SpaceX"
+    ]
   },
   {
     "id": 66,
@@ -2241,7 +2612,13 @@
     "trend_context": [
       "Accelerating trends: renewable energy"
     ],
-    "headline": "Energy Investment Brief \u2014 August 25, 2026"
+    "headline": "Energy Investment Brief \u2014 August 25, 2026",
+    "entities": [
+      "Samsung",
+      "Fusion",
+      "Microsoft",
+      "Nuclear"
+    ]
   },
   {
     "id": 65,
@@ -2276,7 +2653,12 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Innovation Investment Brief \u2014 August 24, 2026"
+    "headline": "Innovation Investment Brief \u2014 August 24, 2026",
+    "entities": [
+      "Copper",
+      "Rare Earths",
+      "Lithium"
+    ]
   },
   {
     "id": 64,
@@ -2309,7 +2691,12 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Technology Investment Brief \u2014 August 24, 2026"
+    "headline": "Technology Investment Brief \u2014 August 24, 2026",
+    "entities": [
+      "OpenAI",
+      "Apple",
+      "TSMC"
+    ]
   },
   {
     "id": 63,
@@ -2348,7 +2735,11 @@
     "trend_context": [
       "New developments: artificial intelligence, space technology, power grid"
     ],
-    "headline": "Energy Investment Brief \u2014 August 24, 2026"
+    "headline": "Energy Investment Brief \u2014 August 24, 2026",
+    "entities": [
+      "Lithium",
+      "Grid Storage"
+    ]
   },
   {
     "id": 62,
@@ -2383,7 +2774,10 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Technology Investment Brief \u2014 August 21, 2026"
+    "headline": "Technology Investment Brief \u2014 August 21, 2026",
+    "entities": [
+      "Quantum Computing"
+    ]
   },
   {
     "id": 61,
@@ -2426,7 +2820,14 @@
       "New developments: battery technology, artificial intelligence",
       "Accelerating trends: energy storage"
     ],
-    "headline": "Energy Investment Brief \u2014 August 21, 2026"
+    "headline": "Energy Investment Brief \u2014 August 21, 2026",
+    "entities": [
+      "Lithium",
+      "CATL",
+      "Nuclear",
+      "Copper",
+      "Solid-State Batteries"
+    ]
   },
   {
     "id": 60,
@@ -2463,7 +2864,15 @@
     "trend_context": [
       "New developments: quantum computing, artificial intelligence"
     ],
-    "headline": "Technology Investment Brief \u2014 August 20, 2026"
+    "headline": "Technology Investment Brief \u2014 August 20, 2026",
+    "entities": [
+      "Quantum Computing",
+      "Microsoft",
+      "Firefly Aerospace",
+      "Data Centers",
+      "NASA",
+      "Nuclear"
+    ]
   },
   {
     "id": 59,
@@ -2504,7 +2913,10 @@
       "New developments: quantum computing",
       "Accelerating trends: renewable energy"
     ],
-    "headline": "Energy Investment Brief \u2014 August 20, 2026"
+    "headline": "Energy Investment Brief \u2014 August 20, 2026",
+    "entities": [
+      "Quantum Computing"
+    ]
   },
   {
     "id": 58,
@@ -2539,7 +2951,10 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Innovation Investment Brief \u2014 August 19, 2026"
+    "headline": "Innovation Investment Brief \u2014 August 19, 2026",
+    "entities": [
+      "Lithium"
+    ]
   },
   {
     "id": 56,
@@ -2577,7 +2992,8 @@
     "trend_context": [
       "New developments: solar energy, artificial intelligence, power grid"
     ],
-    "headline": "Energy Investment Brief \u2014 August 19, 2026"
+    "headline": "Energy Investment Brief \u2014 August 19, 2026",
+    "entities": []
   },
   {
     "id": 55,
@@ -2615,7 +3031,13 @@
     "trend_context": [
       "New developments: artificial intelligence, satellite technology, chip manufacturing"
     ],
-    "headline": "Technology Investment Brief \u2014 August 18, 2026"
+    "headline": "Technology Investment Brief \u2014 August 18, 2026",
+    "entities": [
+      "NVIDIA",
+      "OpenAI",
+      "Apple",
+      "Semiconductors"
+    ]
   },
   {
     "id": 54,
@@ -2652,7 +3074,13 @@
     "trend_context": [
       "New developments: artificial intelligence, wind energy"
     ],
-    "headline": "Energy Investment Brief \u2014 August 18, 2026"
+    "headline": "Energy Investment Brief \u2014 August 18, 2026",
+    "entities": [
+      "CATL",
+      "NVIDIA",
+      "Data Centers",
+      "OpenAI"
+    ]
   },
   {
     "id": 53,
@@ -2688,7 +3116,15 @@
     "trend_context": [
       "New developments: space technology, artificial intelligence"
     ],
-    "headline": "Technology Investment Brief \u2014 August 17, 2026"
+    "headline": "Technology Investment Brief \u2014 August 17, 2026",
+    "entities": [
+      "Tesla",
+      "NASA",
+      "NVIDIA",
+      "Data Centers",
+      "Microsoft",
+      "SpaceX"
+    ]
   },
   {
     "id": 51,
@@ -2725,7 +3161,13 @@
     "trend_context": [
       "New developments: energy storage, artificial intelligence"
     ],
-    "headline": "Technology Investment Brief \u2014 August 14, 2026"
+    "headline": "Technology Investment Brief \u2014 August 14, 2026",
+    "entities": [
+      "Data Centers",
+      "Samsung",
+      "NVIDIA",
+      "Semiconductors"
+    ]
   },
   {
     "id": 50,
@@ -2765,7 +3207,10 @@
       "New developments: solar energy",
       "Accelerating trends: energy storage"
     ],
-    "headline": "Energy Investment Brief \u2014 August 14, 2026"
+    "headline": "Energy Investment Brief \u2014 August 14, 2026",
+    "entities": [
+      "Microsoft"
+    ]
   },
   {
     "id": 49,
@@ -2799,7 +3244,10 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Innovation Investment Brief \u2014 August 13, 2026"
+    "headline": "Innovation Investment Brief \u2014 August 13, 2026",
+    "entities": [
+      "Lithium"
+    ]
   },
   {
     "id": 48,
@@ -2839,7 +3287,13 @@
     "trend_context": [
       "New developments: satellite technology, artificial intelligence"
     ],
-    "headline": "Technology Investment Brief \u2014 August 13, 2026"
+    "headline": "Technology Investment Brief \u2014 August 13, 2026",
+    "entities": [
+      "Robotics",
+      "Anthropic",
+      "OpenAI",
+      "SpaceX"
+    ]
   },
   {
     "id": 47,
@@ -2882,7 +3336,10 @@
       "New developments: solar energy",
       "Accelerating trends: energy storage"
     ],
-    "headline": "Energy Investment Brief \u2014 August 13, 2026"
+    "headline": "Energy Investment Brief \u2014 August 13, 2026",
+    "entities": [
+      "Microsoft"
+    ]
   },
   {
     "id": 46,
@@ -2917,7 +3374,10 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Innovation Investment Brief \u2014 August 12, 2026"
+    "headline": "Innovation Investment Brief \u2014 August 12, 2026",
+    "entities": [
+      "Lithium"
+    ]
   },
   {
     "id": 45,
@@ -2952,7 +3412,11 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Technology Investment Brief \u2014 August 12, 2026"
+    "headline": "Technology Investment Brief \u2014 August 12, 2026",
+    "entities": [
+      "NVIDIA",
+      "Micron"
+    ]
   },
   {
     "id": 44,
@@ -2991,7 +3455,8 @@
     "trend_context": [
       "New developments: artificial intelligence, solar energy"
     ],
-    "headline": "Energy Investment Brief \u2014 August 12, 2026"
+    "headline": "Energy Investment Brief \u2014 August 12, 2026",
+    "entities": []
   },
   {
     "id": 43,
@@ -3028,7 +3493,10 @@
     "trend_context": [
       "Accelerating trends: electrification"
     ],
-    "headline": "Innovation Investment Brief \u2014 August 11, 2026"
+    "headline": "Innovation Investment Brief \u2014 August 11, 2026",
+    "entities": [
+      "Lithium"
+    ]
   },
   {
     "id": 42,
@@ -3065,7 +3533,14 @@
     "trend_context": [
       "New developments: chip manufacturing, artificial intelligence"
     ],
-    "headline": "Technology Investment Brief \u2014 August 11, 2026"
+    "headline": "Technology Investment Brief \u2014 August 11, 2026",
+    "entities": [
+      "Semiconductors",
+      "Data Centers",
+      "Meta",
+      "Samsung",
+      "ASML"
+    ]
   },
   {
     "id": 41,
@@ -3106,7 +3581,11 @@
       "New developments: solar energy",
       "Accelerating trends: renewable energy"
     ],
-    "headline": "Energy Investment Brief \u2014 August 11, 2026"
+    "headline": "Energy Investment Brief \u2014 August 11, 2026",
+    "entities": [
+      "First Solar",
+      "Grid Storage"
+    ]
   },
   {
     "id": 40,
@@ -3145,7 +3624,17 @@
     "trend_context": [
       "New developments: space technology, battery technology, chip manufacturing"
     ],
-    "headline": "Technology Investment Brief \u2014 August 10, 2026"
+    "headline": "Technology Investment Brief \u2014 August 10, 2026",
+    "entities": [
+      "Google",
+      "SpaceX",
+      "Tesla",
+      "SK Hynix",
+      "Semiconductors",
+      "Apple",
+      "Data Centers",
+      "Micron"
+    ]
   },
   {
     "id": 39,
@@ -3183,7 +3672,8 @@
     "trend_context": [
       "New developments: battery technology, artificial intelligence, wind energy"
     ],
-    "headline": "Energy Investment Brief \u2014 August 10, 2026"
+    "headline": "Energy Investment Brief \u2014 August 10, 2026",
+    "entities": []
   },
   {
     "id": 38,
@@ -3218,7 +3708,15 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Amazon's Trainium Pivot and Global AI Infrastructure Consolidation Signal Competitive Reshuffling"
+    "headline": "Amazon's Trainium Pivot and Global AI Infrastructure Consolidation Signal Competitive Reshuffling",
+    "entities": [
+      "Amazon",
+      "Data Centers",
+      "Semiconductors",
+      "Apple",
+      "Anthropic",
+      "Quantum Computing"
+    ]
   },
   {
     "id": 37,
@@ -3257,7 +3755,14 @@
     "trend_context": [
       "New developments: battery technology, artificial intelligence, solar energy"
     ],
-    "headline": "Global Battery and Solar Scale Accelerates While U.S. Nuclear Enrichment Emerges as Strategic Infrastructure Play"
+    "headline": "Global Battery and Solar Scale Accelerates While U.S. Nuclear Enrichment Emerges as Strategic Infrastructure Play",
+    "entities": [
+      "Nuclear",
+      "Uranium",
+      "Data Centers",
+      "Grid Storage",
+      "Rare Earths"
+    ]
   },
   {
     "id": 36,
@@ -3292,7 +3797,14 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "U.S. Manufacturing Renaissance and Critical Materials Convergence Drive Dual Infrastructure Build"
+    "headline": "U.S. Manufacturing Renaissance and Critical Materials Convergence Drive Dual Infrastructure Build",
+    "entities": [
+      "Lithium",
+      "Rare Earths",
+      "Copper",
+      "Semiconductors",
+      "Uranium"
+    ]
   },
   {
     "id": 35,
@@ -3327,7 +3839,12 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "U.S. AI Infrastructure Fragmentation and Global Capital Competition Reshape Regional Investment Dynamics"
+    "headline": "U.S. AI Infrastructure Fragmentation and Global Capital Competition Reshape Regional Investment Dynamics",
+    "entities": [
+      "Data Centers",
+      "Semiconductors",
+      "Anthropic"
+    ]
   },
   {
     "id": 34,
@@ -3364,7 +3881,12 @@
     "trend_context": [
       "New developments: power grid"
     ],
-    "headline": "Green Hydrogen and Grid Resilience Drive Capital Deployment Across Emerging Markets and Utility Modernization"
+    "headline": "Green Hydrogen and Grid Resilience Drive Capital Deployment Across Emerging Markets and Utility Modernization",
+    "entities": [
+      "Hydrogen",
+      "DOE",
+      "Rare Earths"
+    ]
   },
   {
     "id": 33,
@@ -3399,7 +3921,12 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Supply Chain Repositioning and Manufacturing Expansion Signal Shifting Global Capital Allocation"
+    "headline": "Supply Chain Repositioning and Manufacturing Expansion Signal Shifting Global Capital Allocation",
+    "entities": [
+      "Rare Earths",
+      "Robotics",
+      "Semiconductors"
+    ]
   },
   {
     "id": 32,
@@ -3436,7 +3963,12 @@
     "trend_context": [
       "New developments: quantum computing, artificial intelligence"
     ],
-    "headline": "AI Infrastructure Demand and Quantum Computing Convergence Drive Equipment and Software Valuations Higher"
+    "headline": "AI Infrastructure Demand and Quantum Computing Convergence Drive Equipment and Software Valuations Higher",
+    "entities": [
+      "Quantum Computing",
+      "Data Centers",
+      "Semiconductors"
+    ]
   },
   {
     "id": 31,
@@ -3480,7 +4012,10 @@
       "New developments: solar energy",
       "Accelerating trends: renewable energy, energy storage"
     ],
-    "headline": "Battery Materials Scaling and Distributed Solar Policy Expansion Drive Near-Term Deployment Economics"
+    "headline": "Battery Materials Scaling and Distributed Solar Policy Expansion Drive Near-Term Deployment Economics",
+    "entities": [
+      "Lithium"
+    ]
   },
   {
     "id": 30,
@@ -3514,7 +4049,15 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "AI Infrastructure Buildout Extends Beyond Data Centers as Defense and Robotics Capital Accelerates"
+    "headline": "AI Infrastructure Buildout Extends Beyond Data Centers as Defense and Robotics Capital Accelerates",
+    "entities": [
+      "Quantum Computing",
+      "Robotics",
+      "Data Centers",
+      "Amazon",
+      "IBM",
+      "Semiconductors"
+    ]
   },
   {
     "id": 29,
@@ -3551,7 +4094,10 @@
     "trend_context": [
       "New developments: wind energy, solar energy"
     ],
-    "headline": "European Renewables Consolidation and Data Center Power Dynamics Reshape Investment Landscape"
+    "headline": "European Renewables Consolidation and Data Center Power Dynamics Reshape Investment Landscape",
+    "entities": [
+      "Data Centers"
+    ]
   },
   {
     "id": 28,
@@ -3594,7 +4140,14 @@
       "New developments: electrification, artificial intelligence",
       "Accelerating trends: semiconductor"
     ],
-    "headline": "Semiconductor Capex Acceleration and Strategic Infrastructure Race Reshape AI Investment Landscape"
+    "headline": "Semiconductor Capex Acceleration and Strategic Infrastructure Race Reshape AI Investment Landscape",
+    "entities": [
+      "Semiconductors",
+      "Data Centers",
+      "CHIPS Act",
+      "SpaceX",
+      "Rare Earths"
+    ]
   },
   {
     "id": 27,
@@ -3633,7 +4186,11 @@
     "trend_context": [
       "New developments: solar energy, artificial intelligence, wind energy"
     ],
-    "headline": "Large-Scale Solar Deployment Accelerates Amid Macroeconomic Headwinds and AI Grid Inflexibility Concerns"
+    "headline": "Large-Scale Solar Deployment Accelerates Amid Macroeconomic Headwinds and AI Grid Inflexibility Concerns",
+    "entities": [
+      "Data Centers",
+      "Grid Storage"
+    ]
   },
   {
     "id": 26,
@@ -3669,7 +4226,13 @@
     "trend_context": [
       "New developments: artificial intelligence, wind energy"
     ],
-    "headline": "Power Scarcity Emerges as Critical Bottleneck While Memory Markets Diverge in 2027"
+    "headline": "Power Scarcity Emerges as Critical Bottleneck While Memory Markets Diverge in 2027",
+    "entities": [
+      "Semiconductors",
+      "Data Centers",
+      "Apple",
+      "Micron"
+    ]
   },
   {
     "id": 25,
@@ -3711,7 +4274,13 @@
       "New developments: artificial intelligence, solar energy",
       "Accelerating trends: renewable energy"
     ],
-    "headline": "Battery Storage and Silicon Photonics Emerge as Critical Infrastructure Enablers for AI-Driven Energy Demand"
+    "headline": "Battery Storage and Silicon Photonics Emerge as Critical Infrastructure Enablers for AI-Driven Energy Demand",
+    "entities": [
+      "Data Centers",
+      "Grid Storage",
+      "Lithium",
+      "Semiconductors"
+    ]
   },
   {
     "id": 24,
@@ -3746,7 +4315,12 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "AI Infrastructure Buildout Accelerates Amid Energy and Supply Chain Constraints"
+    "headline": "AI Infrastructure Buildout Accelerates Amid Energy and Supply Chain Constraints",
+    "entities": [
+      "Data Centers",
+      "NextEra Energy",
+      "Semiconductors"
+    ]
   },
   {
     "id": 23,
@@ -3789,7 +4363,17 @@
       "New developments: quantum computing, solar energy",
       "Accelerating trends: energy storage"
     ],
-    "headline": "AI Infrastructure Surge Catalyzes $100B Data Center Build and Grid Storage Acceleration"
+    "headline": "AI Infrastructure Surge Catalyzes $100B Data Center Build and Grid Storage Acceleration",
+    "entities": [
+      "Data Centers",
+      "Quantum Computing",
+      "NextEra Energy",
+      "Grid Storage",
+      "Uranium",
+      "DOE",
+      "Lithium",
+      "Nuclear"
+    ]
   },
   {
     "id": 22,
@@ -3823,7 +4407,14 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "AI Infrastructure Demand Deepens While Market Correction Risks Emerge"
+    "headline": "AI Infrastructure Demand Deepens While Market Correction Risks Emerge",
+    "entities": [
+      "Data Centers",
+      "Meta",
+      "Google",
+      "Microsoft",
+      "Semiconductors"
+    ]
   },
   {
     "id": 21,
@@ -3866,7 +4457,12 @@
       "New developments: battery technology, solar energy",
       "Accelerating trends: energy storage"
     ],
-    "headline": "Grid Integration and Battery Storage Accelerate as Infrastructure Bottlenecks Drive Regional Investment Divergence"
+    "headline": "Grid Integration and Battery Storage Accelerate as Infrastructure Bottlenecks Drive Regional Investment Divergence",
+    "entities": [
+      "Grid Storage",
+      "Tesla",
+      "Data Centers"
+    ]
   },
   {
     "id": 20,
@@ -3900,7 +4496,14 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "AI Data Center Buildout Accelerates Amid Massive Capital Commitments and Regional Growth Divergence"
+    "headline": "AI Data Center Buildout Accelerates Amid Massive Capital Commitments and Regional Growth Divergence",
+    "entities": [
+      "Data Centers",
+      "NVIDIA",
+      "OpenAI",
+      "Google",
+      "Semiconductors"
+    ]
   },
   {
     "id": 19,
@@ -3939,7 +4542,11 @@
     "trend_context": [
       "New developments: electrification, battery technology, artificial intelligence"
     ],
-    "headline": "AI Data Center Demand Catalyzes Battery and Biogas Investment Cycles"
+    "headline": "AI Data Center Demand Catalyzes Battery and Biogas Investment Cycles",
+    "entities": [
+      "Data Centers",
+      "Grid Storage"
+    ]
   },
   {
     "id": 18,
@@ -3974,7 +4581,11 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Regional EV Manufacturing and Critical Minerals Bottlenecks Create Divergent Supply Chain Risks"
+    "headline": "Regional EV Manufacturing and Critical Minerals Bottlenecks Create Divergent Supply Chain Risks",
+    "entities": [
+      "Rare Earths",
+      "Lynas"
+    ]
   },
   {
     "id": 17,
@@ -4009,7 +4620,16 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Nuclear Power and Storage Infrastructure Converge as AI Data Center Economics Reshape Capital Allocation"
+    "headline": "Nuclear Power and Storage Infrastructure Converge as AI Data Center Economics Reshape Capital Allocation",
+    "entities": [
+      "Nuclear",
+      "Data Centers",
+      "Semiconductors",
+      "Amazon",
+      "Google",
+      "Meta",
+      "Microsoft"
+    ]
   },
   {
     "id": 16,
@@ -4046,7 +4666,13 @@
     "trend_context": [
       "New developments: artificial intelligence, wind energy"
     ],
-    "headline": "Offshore Nuclear and Data Center Demand Reshape U.S. Energy Infrastructure as Political Energy Cuts Create Regional Disparities"
+    "headline": "Offshore Nuclear and Data Center Demand Reshape U.S. Energy Infrastructure as Political Energy Cuts Create Regional Disparities",
+    "entities": [
+      "Nuclear",
+      "Data Centers",
+      "Geothermal",
+      "Lithium"
+    ]
   },
   {
     "id": 15,
@@ -4081,7 +4707,10 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "Automotive Supply Chain Consolidation and Critical Materials Vulnerability Reshape EV Investment Landscape"
+    "headline": "Automotive Supply Chain Consolidation and Critical Materials Vulnerability Reshape EV Investment Landscape",
+    "entities": [
+      "Rare Earths"
+    ]
   },
   {
     "id": 14,
@@ -4117,7 +4746,14 @@
     "trend_context": [
       "New developments: artificial intelligence, space technology"
     ],
-    "headline": "AI Infrastructure Buildout Accelerates Amid Tesla Cash Burn and Memory Demand Spike"
+    "headline": "AI Infrastructure Buildout Accelerates Amid Tesla Cash Burn and Memory Demand Spike",
+    "entities": [
+      "Tesla",
+      "Semiconductors",
+      "Data Centers",
+      "SpaceX",
+      "Robotics"
+    ]
   },
   {
     "id": 13,
@@ -4157,7 +4793,10 @@
     "trend_context": [
       "New developments: solar energy, power grid"
     ],
-    "headline": "Grid Infrastructure and Renewable Scaling Drive Divergent Investment Paths"
+    "headline": "Grid Infrastructure and Renewable Scaling Drive Divergent Investment Paths",
+    "entities": [
+      "Data Centers"
+    ]
   },
   {
     "id": 12,
@@ -4193,7 +4832,12 @@
     "trend_context": [
       "New developments: space technology, artificial intelligence"
     ],
-    "headline": "Critical Minerals and Advanced Manufacturing Emerge as AI Supply Chain Lynchpin"
+    "headline": "Critical Minerals and Advanced Manufacturing Emerge as AI Supply Chain Lynchpin",
+    "entities": [
+      "Rare Earths",
+      "Data Centers",
+      "Grid Storage"
+    ]
   },
   {
     "id": 10,
@@ -4230,7 +4874,15 @@
     "trend_context": [
       "Accelerating trends: energy storage"
     ],
-    "headline": "Energy Storage Venture Formation and DOE AI-Acceleration Drive Near-Term Deployment Momentum"
+    "headline": "Energy Storage Venture Formation and DOE AI-Acceleration Drive Near-Term Deployment Momentum",
+    "entities": [
+      "DOE",
+      "Microsoft",
+      "Data Centers",
+      "Grid Storage",
+      "Hydrogen",
+      "Lithium"
+    ]
   },
   {
     "id": 9,
@@ -4265,7 +4917,11 @@
     "trend_context": [
       "New developments: artificial intelligence"
     ],
-    "headline": "UK Grid Capacity Crunch Meets Global Energy Infrastructure Expansion: AI Economy Dependency on Power Supply Resolution"
+    "headline": "UK Grid Capacity Crunch Meets Global Energy Infrastructure Expansion: AI Economy Dependency on Power Supply Resolution",
+    "entities": [
+      "Data Centers",
+      "Grid Storage"
+    ]
   },
   {
     "id": 8,
@@ -4303,7 +4959,13 @@
     "trend_context": [
       "New developments: power grid, artificial intelligence, battery technology"
     ],
-    "headline": "AI Demand Collides with Grid Vulnerability: Distributed Energy and Nuclear Solutions Emerge as Critical Infrastructure Play"
+    "headline": "AI Demand Collides with Grid Vulnerability: Distributed Energy and Nuclear Solutions Emerge as Critical Infrastructure Play",
+    "entities": [
+      "Data Centers",
+      "Nuclear",
+      "Grid Storage",
+      "Hydrogen"
+    ]
   },
   {
     "id": 7,
@@ -4342,7 +5004,11 @@
     "trend_context": [
       "New developments: artificial intelligence, power grid"
     ],
-    "headline": "Energy Storage and Grid Infrastructure Drive Co-Investment Activity as Capacity Buildout Accelerates"
+    "headline": "Energy Storage and Grid Infrastructure Drive Co-Investment Activity as Capacity Buildout Accelerates",
+    "entities": [
+      "Grid Storage",
+      "Hydrogen"
+    ]
   },
   {
     "id": 6,
@@ -4376,7 +5042,12 @@
     "trend_context": [
       "New developments: semiconductor"
     ],
-    "headline": "Thermal Interface Materials Market Accelerates to $6.2B as Semiconductor and Data Center Demand Intensifies"
+    "headline": "Thermal Interface Materials Market Accelerates to $6.2B as Semiconductor and Data Center Demand Intensifies",
+    "entities": [
+      "Semiconductors",
+      "Data Centers",
+      "Rare Earths"
+    ]
   },
   {
     "id": 5,
@@ -4411,7 +5082,12 @@
     "trend_context": [
       "New developments: semiconductor"
     ],
-    "headline": "Semiconductor Demand Surge Amid Global Macro Headwinds"
+    "headline": "Semiconductor Demand Surge Amid Global Macro Headwinds",
+    "entities": [
+      "Semiconductors",
+      "Data Centers",
+      "Grid Storage"
+    ]
   },
   {
     "id": 4,
@@ -4450,7 +5126,13 @@
     "trend_context": [
       "New developments: renewable energy, artificial intelligence, solar energy"
     ],
-    "headline": "Data Center Power Demand Reshapes Energy Investment Landscape Amid Geopolitical Tensions"
+    "headline": "Data Center Power Demand Reshapes Energy Investment Landscape Amid Geopolitical Tensions",
+    "entities": [
+      "Data Centers",
+      "Google",
+      "Grid Storage",
+      "Amazon"
+    ]
   },
   {
     "id": 3,
@@ -4468,7 +5150,8 @@
       "Growth"
     ],
     "investment_relevance": "high",
-    "headline": "Space, AI, and Digital Assets: The Next Wave"
+    "headline": "Space, AI, and Digital Assets: The Next Wave",
+    "entities": []
   },
   {
     "id": 2,
@@ -4486,7 +5169,11 @@
       "Growth"
     ],
     "investment_relevance": "high",
-    "headline": "Energy Transition Investment Brief: Battery Storage & Advanced Battery Technologies"
+    "headline": "Energy Transition Investment Brief: Battery Storage & Advanced Battery Technologies",
+    "entities": [
+      "Lithium",
+      "Grid Storage"
+    ]
   },
   {
     "id": 1,
@@ -4504,6 +5191,7 @@
       "Growth"
     ],
     "investment_relevance": "high",
-    "headline": "Investment Analysis Brief: Graphene Heating Films Market Opportunity"
+    "headline": "Investment Analysis Brief: Graphene Heating Films Market Opportunity",
+    "entities": []
   }
 ]
